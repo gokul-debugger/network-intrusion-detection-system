@@ -6,15 +6,33 @@ workspace. This branch is the modern-upgrade preview; newer-dataset training is
 still pending, and this is not a production intrusion detection system.
 
 <p>
-  <a href="#modern-dashboard"><img src="https://img.shields.io/badge/Dashboard-Run_Locally-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Run the modern reference dashboard locally"></a>
+  <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Dashboard-Try_Upgrade-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the upgraded NSL-KDD reference dashboard"></a>
   <a href="#versioned-evaluation"><img src="https://img.shields.io/badge/Evaluation-V2_Workflow-2457A7?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Read the versioned evaluation workflow"></a>
   <a href="#how-to-run"><img src="https://img.shields.io/badge/Setup-Getting_Started-455A64?style=for-the-badge&logo=python&logoColor=white" alt="Set up the project"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8B6508?style=for-the-badge" alt="Read the MIT license"></a>
 </p>
 
-The original dashboard remains available as the legacy edition. The modern
-dashboard's launch and deployment details are below; a hosted URL is added only
-after verification.
+The [upgraded reference dashboard](https://network-intrusion-monitor.streamlit.app/)
+is live. The original-model edition has a separate cloud-safe launcher; its hosted
+URL is added only after verification.
+
+## Compare the Editions
+
+| Capability | Original-model demo | Upgraded reference dashboard |
+|---|---|---|
+| Models | Original saved HistGradientBoosting pipelines | Validation-selected LightGBM pipelines |
+| Binary decision | Original `predict` policy | Frozen validation-selected threshold, with a session-only override |
+| Connection inputs | Ten original examples; downloadable comparison inputs | Examples, 41-feature manual input, bounded CSV batches |
+| Explanations | Class score charts and connection features | Class scores, global SHAP and local waterfalls |
+| Evidence | Historical notebook results | Versioned v3 metrics, confusion matrices, validation tradeoffs and KDDTest-21 |
+| Hosted traffic view | Session-local synthetic demo, original rule scoring | Synthetic demo or bounded uploaded access logs, filters and IP masking |
+| Dataset | NSL-KDD | NSL-KDD; newer-dataset training still pending |
+
+The original candidates were compared and selected using test-set results; v3
+selects candidates using training-data validation. These historical results are
+not a controlled head-to-head experiment or evidence of production effectiveness.
+The legacy source branch, notebook outputs, models and research results are not
+changed by the cloud adapter. [Deployment details and same-input comparison](docs/dashboard_editions.md).
 
 ## Reference Evidence
 

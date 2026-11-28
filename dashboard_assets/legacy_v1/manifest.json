@@ -1,0 +1,87 @@
+{
+  "bundle_version": 1,
+  "edition": "original-notebook-models",
+  "dataset": "NSL-KDD",
+  "source_code_ref": "b006b99818c6c7c742228f772e67e3b4890a3ce9",
+  "generated_at_utc": "2026-11-28T12:31:37.886134+00:00",
+  "python": "3.12.13",
+  "feature_columns": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "model_classes": {
+    "binary": [
+      0,
+      1
+    ],
+    "multiclass": [
+      "dos",
+      "normal",
+      "probe",
+      "r2l",
+      "u2r"
+    ]
+  },
+  "model_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "runtime_note": "Export-verified runtime, not a recovered historical training environment.",
+  "model_serialization": "Byte-for-byte copies of original notebook models; no refit or reserialization.",
+  "decision_policy": "Original model.predict, with its original default decision policy.",
+  "example_policy": "All ten original notebook demo rows; not an evaluation sample; no U2R example.",
+  "source_sha256": {
+    "Models/binary_intrusion_model.pkl": "23a1b011042dcc995b508549ae1a1f3b9a0683a81c681d059db9638d38d1a6d3",
+    "Models/multiclass_attack_model.pkl": "b1aed563c74d2b37688dc2c53f203b2a3c8654fbb460f036f8addbb8450e4a15",
+    "reports/example_connections.csv": "e6847ecccff515f1afbb4ca76a0a5c7b3a78edd3becf579b9abf79f4445682a1"
+  },
+  "files_sha256": {
+    "binary.pkl": "23a1b011042dcc995b508549ae1a1f3b9a0683a81c681d059db9638d38d1a6d3",
+    "multiclass.pkl": "b1aed563c74d2b37688dc2c53f203b2a3c8654fbb460f036f8addbb8450e4a15",
+    "examples.csv": "e6847ecccff515f1afbb4ca76a0a5c7b3a78edd3becf579b9abf79f4445682a1",
+    "reference_predictions.json": "b028217b4f9b2b9309933f8e91425414b2167739e55ca989c0c17a334dcbd243"
+  }
+}
