@@ -2,24 +2,27 @@
 
 An interactive NSL-KDD reference dashboard with validation-selected LightGBM
 models, connection-level SHAP explanations, and a separate rule-based access-log
-workspace. This branch is the modern-upgrade preview; newer-dataset training is
-still pending, and this is not a production intrusion detection system.
+workspace. The upgraded reference edition is the default on `main`;
+newer-dataset training is still pending. This is not a production IDS.
 
 <p>
   <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Dashboard-Try_Upgrade-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the upgraded NSL-KDD reference dashboard"></a>
+  <a href="https://network-intrusion-original.streamlit.app/"><img src="https://img.shields.io/badge/Dashboard-Try_Original-455A64?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the original-model NSL-KDD demo"></a>
   <a href="#versioned-evaluation"><img src="https://img.shields.io/badge/Evaluation-V2_Workflow-2457A7?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Read the versioned evaluation workflow"></a>
   <a href="#how-to-run"><img src="https://img.shields.io/badge/Setup-Getting_Started-455A64?style=for-the-badge&logo=python&logoColor=white" alt="Set up the project"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8B6508?style=for-the-badge" alt="Read the MIT license"></a>
 </p>
 
-The [upgraded reference dashboard](https://network-intrusion-monitor.streamlit.app/)
-is live. The original-model edition has a separate cloud-safe launcher; its hosted
-URL is added only after verification.
+Try the [upgraded dashboard](https://network-intrusion-monitor.streamlit.app/)
+and the [original-model demo](https://network-intrusion-original.streamlit.app/).
+Both are live. The original source remains on `legacy/nsl-kdd`; the cloud-safe
+legacy adapter preserves its models and predictions without exposing server files.
 
 ## Compare the Editions
 
 | Capability | Original-model demo | Upgraded reference dashboard |
 |---|---|---|
+| Live app | [Open original](https://network-intrusion-original.streamlit.app/) | [Open upgrade](https://network-intrusion-monitor.streamlit.app/) |
 | Models | Original saved HistGradientBoosting pipelines | Validation-selected LightGBM pipelines |
 | Binary decision | Original `predict` policy | Frozen validation-selected threshold, with a session-only override |
 | Connection inputs | Ten original examples; downloadable comparison inputs | Examples, 41-feature manual input, bounded CSV batches |
@@ -71,11 +74,12 @@ server file, and no server-path or model-upload controls are exposed.
 ## Editions
 
 The [original NSL-KDD edition](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/legacy/nsl-kdd)
-is maintained separately from the
-[modern upgrade under development](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/feature/modern-upgrade).
-The default `main` branch will become the complete upgraded edition only after
-the newer-data workflow, explainability, dashboard, and deployment checks pass.
-Until then, the upgrade branch is work in progress, not a released modern IDS.
+is preserved separately from the
+[upgraded reference edition on main](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/main).
+Further changes are developed and tested on feature branches before promotion.
+The current upgrade includes LightGBM, threshold tuning, harder-subset evaluation,
+SHAP and the richer dashboard. A separate newer-dataset edition is still pending;
+publishing this reference upgrade does not make NSL-KDD modern traffic.
 
 ## Project Goals
 
@@ -124,7 +128,11 @@ network-intrusion-detection-system/
 │   └── cleaned/
 ├── Models/
 ├── app/
-│   └── app.py
+│   ├── app.py                 # Original local-only app
+│   ├── modern_app.py          # Default upgraded dashboard
+│   ├── legacy/app.py          # Cloud-safe original-model demo
+│   └── pages/
+├── dashboard_assets/          # Separate frozen release bundles
 ├── notebooks/
 │   ├── 01_data_understanding_eda.ipynb
 │   ├── 02_preprocessing_feature_engineering.ipynb
@@ -229,8 +237,9 @@ python scripts/evaluate_models_v2.py
 python -B -m pytest tests -p no:cacheprovider
 ```
 
-New studies are written once to ignored `runs/` directories. The Streamlit app
-continues to use its existing models until a separately reviewed promotion.
+New studies are written once to ignored `runs/` directories. The original app
+and original-model demo retain their notebook models. The upgraded dashboard
+loads its separately frozen v3 bundle; running an experiment does not replace it.
 
 ### Upgrade Study
 
@@ -262,7 +271,7 @@ python -B scripts/explain_models.py --trust-local-models
 
 Use that flag only for model files you trust: joblib loading can execute code.
 Exports go to a new ignored run directory, not into the original study or demo.
-Dashboard integration follows as a separate upgrade stage.
+The upgraded dashboard also exposes bounded, on-demand explanations.
 See the [verified example figures and check results](docs/explainability_check.md).
 
 ## How to Run
@@ -273,12 +282,26 @@ Create and activate a virtual environment:
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r app/requirements.txt
+streamlit run app/modern_app.py
 ```
 
-Start Jupyter:
+The committed release bundle makes the default dashboard runnable without
+training or a separate traffic simulator. To run the cloud-safe original-model
+demo locally instead:
 
 ```bash
+python -m pip install -r app/legacy/requirements.txt
+streamlit run app/legacy/app.py
+```
+
+### Notebook Research Workflow
+
+Install the research dependencies and start Jupyter to rerun the historical
+notebook workflow, rather than launching either frozen dashboard:
+
+```bash
+pip install -r requirements.txt
 jupyter notebook
 ```
 
@@ -286,7 +309,8 @@ Run notebooks in order from `01` to `05`.
 
 ## Legacy Streamlit App
 
-After running the notebooks and saving models:
+The original local-only app remains available after running the notebooks and
+saving models. Its server-path controls are not exposed in either public app:
 
 ```bash
 streamlit run app/app.py
@@ -335,11 +359,12 @@ The web traffic monitor is intentionally log-based rather than packet-capture-ba
 - [x] Evaluate the frozen choices on the dependent `KDDTest-21` subset
 - [x] Add validation-only threshold tuning for binary detection
 - [x] Build a richer, deployment-safe reference Streamlit dashboard
+- [x] Publish and verify separate original-model and upgraded Streamlit apps
 - [ ] Train/evaluate a separate newer-data workflow, such as UNSW-NB15 or CIC-IDS2017
-- [ ] Package the local dashboard and publish tested Streamlit deployments
+- [ ] Package the local dashboard for installation through PyPI
 
-Completed entries concern the NSL-KDD reference workflow on the upgrade branch.
-They do not mean the modern-data edition is finished or the original demo has
+Completed entries concern the upgraded NSL-KDD reference workflow on `main`.
+They do not mean the modern-data edition is finished or the original branch has
 been replaced. See the [staged roadmap](docs/upgrade_roadmap.md).
 
 ## Author

@@ -9,11 +9,11 @@ Maintain two usable editions in this repository, not merely a recovery copy:
 
 | Branch | Responsibility |
 |---|---|
-| `main` | The default edition visitors see; becomes the complete modern-data edition after its acceptance checks pass |
+| `main` | The default upgraded NSL-KDD reference edition, including the hosted dashboard; newer-data research remains pending |
 | `legacy/nsl-kdd` | The original NSL-KDD edition with its own runnable notebook/demo workflow |
-| `feature/modern-upgrade` | Incremental upgrade work, pushed and tested before integration into `main` |
+| `feature/modern-upgrade` | Existing Streamlit hosting ref, synchronized with the tested release promoted to `main` |
 
-Until the full upgrade is ready, `main` still contains the current stable project.
+The tested reference upgrade is promoted to `main` at the owner's request.
 The legacy branch starts at commit `b006b99818c6c7c742228f772e67e3b4890a3ce9`.
 It can receive deliberate compatibility/security fixes without automatically
 receiving the modern feature schema or training workflow. Do not merge every
@@ -24,15 +24,19 @@ thresholds, harder NSL-KDD reference evaluation, a richer dashboard, and a
 separately trained newer-dataset workflow. NSL-KDD reference results remain
 labelled; they do not become results for the newer dataset.
 
-Push tested stage commits to the upgrade branch. Integrate the completed edition
-through a reviewed pull request with passing CI, then keep `main` as its stable
+Push tested stage commits to a feature branch. Integrate reviewed changes with
+passing CI, then keep `main` as their stable
 home. Release tags can additionally identify tested releases, but are not a
 substitute for the two-edition branch structure.
 
-For two simultaneous hosted versions, create separate Streamlit apps targeting
-`main` and `legacy/nsl-kdd`, with distinct URLs, labels, dependencies, and model
-bundles. These deployments are planned, not already published. Do not redirect a
-public stable app to unfinished work.
+The two public apps have distinct URLs, labels, dependencies and frozen model
+bundles. Their entrypoints are present on `main`; the existing deployments track
+the synchronized `feature/modern-upgrade` ref. Do not remove that ref while the
+apps use it. Future work should use a separate task branch and be tested before
+updating either the stable source or hosting ref. The original source remains on
+`legacy/nsl-kdd`. The original hosted adapter removes server
+file controls without altering the original local application or notebook models.
+See [the verified deployments and comparison](dashboard_editions.md).
 Evaluation run directories remain write-once and separately versioned regardless
 of Git branch. Every study's archived source and manifest identify its actual code.
 
@@ -44,7 +48,7 @@ of Git branch. Every study's archived source and manifest identify its actual co
 | 2 | SHAP explanations for the selected supported model family | Implemented as separate bounded, verified exports; see [the protocol](explainability.md) |
 | 3 | Richer, deployment-safe Streamlit dashboard with evidence views and validated inputs | Implemented as the separately deployed NSL-KDD reference preview; see [dashboard notes](dashboard.md) |
 | 4 | A modern dataset with its own schema, provenance, split, and models | Planned |
-| 5 | Installable dashboard/CLI distribution and hosted stable app | Planned; publish only after packaging and hosting checks |
+| 5 | Installable dashboard/CLI distribution and hosted stable app | Both hosted editions verified; PyPI packaging still planned |
 
 ### Model Evidence
 
@@ -76,9 +80,9 @@ tradeoffs, explanations, and downloadable results. Keep the NSL-KDD classifier
 distinct from the rule-based web-access-log monitor. Apache/Nginx requests do not
 provide the NSL-KDD model's 41 connection measurements.
 
-The current log tab reads/writes a user-entered server path. Before public hosting,
-replace that control in hosted mode with bounded in-memory uploads and
-session-local demonstration logs. Do not expose server filesystem browsing,
+The original local log tab reads/writes a user-entered server path. Both hosted
+editions remove that control: the upgrade accepts bounded in-memory uploads and
+both provide session-local demonstration logs. Do not expose server filesystem browsing,
 arbitrary file writes, untrusted model uploads, cross-session log sharing, or raw
 visitor logs in repository history. Do not describe uploaded logs as automatic
 monitoring of a visitor's website.
@@ -126,9 +130,9 @@ Cloud app. Each deployment selects a repository, ref, entrypoint, dependencies,
 and sharing configuration. The repository owner's workspace lists its deployments.
 
 The current repo intentionally ignores `Models/*.pkl` and generated report CSVs.
-Its current app therefore lacks those runtime assets in a clean GitHub checkout.
-Resolve that with an explicitly versioned release bundle, not by committing all
-training data, all local reports, or private progress notes.
+The original local app therefore lacks those assets in a clean GitHub checkout.
+The two hosted launchers instead use explicit bundles under `dashboard_assets/`,
+not all training data, local reports, or private progress notes.
 
 Deployment acceptance checks:
 

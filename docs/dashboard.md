@@ -1,10 +1,13 @@
 # Reference Dashboard
 
-The deployment entrypoint is `app/modern_app.py` on `feature/modern-upgrade`.
+The default source entrypoint is `app/modern_app.py` on `main`.
+The existing Streamlit app tracks `feature/modern-upgrade`, synchronized with
+this tested release on `main`; its URL does not change during promotion.
 It is a richer, interactive preview using the frozen **NSL-KDD v3** reference
 models. It is not a completed newer-dataset edition or a production IDS.
-The original `app/app.py`, models, notebooks, results, `main`, and
-`legacy/nsl-kdd` edition are not replaced by this deployment.
+The original local `app/app.py`, models, notebooks, results, and
+`legacy/nsl-kdd` edition are preserved. The upgraded reference release is now
+the default on `main`; this does not complete the newer-dataset research stage.
 
 ## Workspace
 
@@ -98,7 +101,7 @@ The Streamlit Cloud app must select:
 
 ```text
 Repository: gokul-debugger/network-intrusion-detection-system
-Branch: feature/modern-upgrade
+Hosting branch: feature/modern-upgrade (same tested release as main)
 Entrypoint: app/modern_app.py
 Python: 3.12
 Dependencies: app/requirements.txt
@@ -110,8 +113,9 @@ The root `packages.txt` requests the OpenMP runtime used by LightGBM on Linux.
 usage telemetry, and suppresses detailed public exception displays. The checked
 Cloud preview is a separate deployment, not a change to any existing hosted app.
 Its live URL is recorded in the README only after the app is actually verified.
-Deployment of the default `main` edition remains separate from the unfinished
-newer-data upgrade. PyPI distribution is a later packaging step, not hosting.
+The default `main` edition is the deployed NSL-KDD reference upgrade, not the
+unfinished newer-data study. PyPI distribution is a later packaging step, not hosting.
+The [edition comparison](dashboard_editions.md) records both live apps.
 
 ## Attribution and Limits
 

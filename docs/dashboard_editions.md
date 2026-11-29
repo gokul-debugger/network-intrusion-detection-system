@@ -1,23 +1,29 @@
 # Two Dashboard Editions
 
-Both apps are deployed from `feature/modern-upgrade` using separate entrypoints
-and immutable, separate model bundles. This makes the hosted original models
-available without changing `main` or `legacy/nsl-kdd`.
+The upgraded reference release is the default on `main`. The existing hosted
+apps track `feature/modern-upgrade`, synchronized with the same tested release,
+using separate entrypoints and frozen model bundles. The
+original source stays preserved on `legacy/nsl-kdd`; the hosted legacy adapter
+adds safe cloud startup without modifying that branch's application or models.
 
 | Streamlit setting | Original-model demo | Upgraded reference dashboard |
 |---|---|---|
 | Repository | `gokul-debugger/network-intrusion-detection-system` | Same repository |
-| Branch | `feature/modern-upgrade` | `feature/modern-upgrade` |
+| Hosting branch | `feature/modern-upgrade` | `feature/modern-upgrade` |
 | Main file | `app/legacy/app.py` | `app/modern_app.py` |
 | Python | 3.12 | 3.12 |
 | Dependencies | `app/legacy/requirements.txt` | `app/requirements.txt` |
 | Model bundle | `dashboard_assets/legacy_v1/` | `dashboard_assets/reference_v1/` |
-| Live URL | Pending verification | <https://network-intrusion-monitor.streamlit.app/> |
+| Live URL | <https://network-intrusion-original.streamlit.app/> | <https://network-intrusion-monitor.streamlit.app/> |
 
-Do not redeploy the existing upgraded app to the legacy entrypoint. Create a
-separate public app for the original-model edition after confirming it does not
-already exist. No secrets are required. Streamlit Cloud finds the requirements
+These are separate existing public deployments. Do not replace one edition's
+entrypoint or model bundle with the other. No secrets are required.
+Streamlit Cloud finds the requirements
 beside each entrypoint; both apps retain the root XSRF/CORS protections.
+Do not delete or rename their hosting branch. Changing a deployed app's GitHub
+coordinates requires recreating the deployment; it is not necessary to promote
+the source and README to `main`. Future release updates should be tested before
+advancing the hosting branch to the reviewed `main` release.
 
 ## What Is Preserved
 

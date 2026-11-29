@@ -1,4 +1,4 @@
-"""Deployment entrypoint for the modern-upgrade branch's NSL-KDD reference preview."""
+"""Deployment entrypoint for the upgraded NSL-KDD reference dashboard."""
 
 import os
 import logging
