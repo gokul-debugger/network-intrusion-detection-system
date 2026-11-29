@@ -2,27 +2,27 @@
 
 An interactive NSL-KDD reference dashboard with validation-selected LightGBM
 models, connection-level SHAP explanations, and a separate rule-based access-log
-workspace. The upgraded reference edition is the default on `main`;
+workspace. **Intrusion Detector v2 (Upgraded)** is the default on `main`;
 newer-dataset training is still pending. This is not a production IDS.
 
 <p>
-  <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Dashboard-Try_Upgrade-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the upgraded NSL-KDD reference dashboard"></a>
-  <a href="https://network-intrusion-original.streamlit.app/"><img src="https://img.shields.io/badge/Dashboard-Try_Original-455A64?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the original-model NSL-KDD demo"></a>
-  <a href="#versioned-evaluation"><img src="https://img.shields.io/badge/Evaluation-V2_Workflow-2457A7?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Read the versioned evaluation workflow"></a>
+  <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Intrusion_Detector-v2_Upgraded-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Intrusion Detector v2 (Upgraded)"></a>
+  <a href="https://network-intrusion-original.streamlit.app/"><img src="https://img.shields.io/badge/Intrusion_Detector-v1_Original-455A64?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Intrusion Detector v1 (Original)"></a>
+  <a href="#versioned-evaluation"><img src="https://img.shields.io/badge/Evaluation-Protocols-2457A7?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Read the versioned evaluation protocols"></a>
   <a href="#how-to-run"><img src="https://img.shields.io/badge/Setup-Getting_Started-455A64?style=for-the-badge&logo=python&logoColor=white" alt="Set up the project"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8B6508?style=for-the-badge" alt="Read the MIT license"></a>
 </p>
 
-Try the [upgraded dashboard](https://network-intrusion-monitor.streamlit.app/)
-and the [original-model demo](https://network-intrusion-original.streamlit.app/).
+Try [Intrusion Detector v2 (Upgraded)](https://network-intrusion-monitor.streamlit.app/)
+and [Intrusion Detector v1 (Original)](https://network-intrusion-original.streamlit.app/).
 Both are live. The original source remains on `legacy/nsl-kdd`; the cloud-safe
 legacy adapter preserves its models and predictions without exposing server files.
 
 ## Compare the Editions
 
-| Capability | Original-model demo | Upgraded reference dashboard |
+| Capability | Intrusion Detector v1 (Original) | Intrusion Detector v2 (Upgraded) |
 |---|---|---|
-| Live app | [Open original](https://network-intrusion-original.streamlit.app/) | [Open upgrade](https://network-intrusion-monitor.streamlit.app/) |
+| Live app | [Open v1](https://network-intrusion-original.streamlit.app/) | [Open v2](https://network-intrusion-monitor.streamlit.app/) |
 | Models | Original saved HistGradientBoosting pipelines | Validation-selected LightGBM pipelines |
 | Binary decision | Original `predict` policy | Frozen validation-selected threshold, with a session-only override |
 | Connection inputs | Ten original examples; downloadable comparison inputs | Examples, 41-feature manual input, bounded CSV batches |
@@ -31,15 +31,18 @@ legacy adapter preserves its models and predictions without exposing server file
 | Hosted traffic view | Session-local synthetic demo, original rule scoring | Synthetic demo or bounded uploaded access logs, filters and IP masking |
 | Dataset | NSL-KDD | NSL-KDD; newer-dataset training still pending |
 
+**v1 and v2 name the app editions.** Both currently use NSL-KDD. The evaluation
+v2/v3 references below name research protocols, not additional app editions.
+
 The original candidates were compared and selected using test-set results; v3
 selects candidates using training-data validation. These historical results are
 not a controlled head-to-head experiment or evidence of production effectiveness.
 The legacy source branch, notebook outputs, models and research results are not
 changed by the cloud adapter. [Deployment details and same-input comparison](docs/dashboard_editions.md).
 
-## Reference Evidence
+## v2 Reference Evidence
 
-| Frozen v3 benchmark | Binary precision | Binary recall | Binary F1 | Multiclass macro-F1 |
+| Frozen evaluation v3 benchmark | Binary precision | Binary recall | Binary F1 | Multiclass macro-F1 |
 |---|---:|---:|---:|---:|
 | KDDTest+ | 96.87% | 68.68% | 80.38% | 57.47% |
 | KDDTest-21 | 95.30% | 58.57% | 72.55% | 48.18% |
@@ -50,7 +53,7 @@ not external validation. Minority-category performance, prior test inspection,
 benchmark age, and train/test feature overlaps remain limitations.
 [Protocol and verification](docs/evaluation_v3_smoke_study.md).
 
-## Modern Dashboard
+## Intrusion Detector v2 (Upgraded)
 
 - **Connections:** labelled examples, a complete manual form, bounded CSV batches,
   independent binary/category predictions, and a session-only threshold override.
@@ -73,9 +76,9 @@ server file, and no server-path or model-upload controls are exposed.
 
 ## Editions
 
-The [original NSL-KDD edition](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/legacy/nsl-kdd)
+The [Intrusion Detector v1 source](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/legacy/nsl-kdd)
 is preserved separately from the
-[upgraded reference edition on main](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/main).
+[Intrusion Detector v2 on main](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/main).
 Further changes are developed and tested on feature branches before promotion.
 The current upgrade includes LightGBM, threshold tuning, harder-subset evaluation,
 SHAP and the richer dashboard. A separate newer-dataset edition is still pending;
@@ -128,9 +131,9 @@ network-intrusion-detection-system/
 │   └── cleaned/
 ├── Models/
 ├── app/
-│   ├── app.py                 # Original local-only app
-│   ├── modern_app.py          # Default upgraded dashboard
-│   ├── legacy/app.py          # Cloud-safe original-model demo
+│   ├── app.py                 # Original v1 local-only app
+│   ├── modern_app.py          # Intrusion Detector v2
+│   ├── legacy/app.py          # Cloud-safe v1 demo
 │   └── pages/
 ├── dashboard_assets/          # Separate frozen release bundles
 ├── notebooks/
@@ -307,7 +310,7 @@ jupyter notebook
 
 Run notebooks in order from `01` to `05`.
 
-## Legacy Streamlit App
+## Intrusion Detector v1 (Original)
 
 The original local-only app remains available after running the notebooks and
 saving models. Its server-path controls are not exposed in either public app:
