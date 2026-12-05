@@ -1,0 +1,2 @@
+-r requirements-upgrade.txt
+pyarrow>=19,<25
