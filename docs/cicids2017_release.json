@@ -1,0 +1,31 @@
+{
+  "dataset": "CIC-IDS2017, CNS2022 corrected release",
+  "source_page": "https://intrusion-detection.distrinet-research.be/CNS2022/Dataset_Download.html",
+  "archive_url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CICIDS2017_improved.zip",
+  "retrieved_date": "2026-11-30",
+  "publisher_last_modified_utc": "2023-04-27T14:41:35Z",
+  "archive_bytes": 343549013,
+  "archive_sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+  "hash_note": "Locally recorded content identities, not a publisher signature or independent publisher checksum.",
+  "columns": 91,
+  "rows": 2099976,
+  "files": {
+    "monday.csv": {"capture_date_utc": "2017-07-03", "rows": 371624, "bytes": 207875155, "sha256": "51fe5dc962626efb4ae70dce0303072fb780da0932822b651202ee9c2fbc1aff"},
+    "tuesday.csv": {"capture_date_utc": "2017-07-04", "rows": 322078, "bytes": 178397720, "sha256": "e2a0a5b631dfc6b455cc9f9a88b944110637d70a7f74171473925f76f38b6b0c"},
+    "wednesday.csv": {"capture_date_utc": "2017-07-05", "rows": 496641, "bytes": 291290505, "sha256": "bf46c5f3c792e8817381f724511229569606918eaf07ac986d7a2592b6341bc2"},
+    "thursday.csv": {"capture_date_utc": "2017-07-06", "rows": 362076, "bytes": 189519159, "sha256": "78a4d11eaf473d099e30e71ddb01e0f38218e844c0a9cdd36602145d674af482"},
+    "friday.csv": {"capture_date_utc": "2017-07-07", "rows": 547557, "bytes": 285188226, "sha256": "ebd499e6f23bd59f9cb81bec28178491b02b925fa5640a24215c9437d79482d0"}
+  },
+  "terms": {
+    "original_permissions": "https://www.unb.ca/cic/datasets/",
+    "original_dataset": "https://www.unb.ca/cic/datasets/ids-2017.html",
+    "status": "Corrected release publicly offered for research; no separate explicit corrected-data licence grant found on the inspected pages or in the archive.",
+    "public_redistribution_cleared": false,
+    "repository_license_does_not_relicense_dataset": true
+  },
+  "attribution": [
+    "Sharafaldin, Lashkari and Ghorbani (2018). Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.",
+    "Engelen, Rimmer and Joosen (2021). Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study.",
+    "Liu, Engelen, Lynar, Essam and Joosen (2022). Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018."
+  ]
+}

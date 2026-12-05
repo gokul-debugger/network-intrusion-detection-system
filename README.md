@@ -3,7 +3,8 @@
 An interactive NSL-KDD reference dashboard with validation-selected LightGBM
 models, connection-level SHAP explanations, and a separate rule-based access-log
 workspace. **Intrusion Detector v2 (Upgraded)** is the default on `main`;
-newer-dataset training is still pending. This is not a production IDS.
+a separate corrected CIC-IDS2017 research baseline is documented below and is
+not deployed in either app. This is not a production IDS.
 
 <p>
   <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Intrusion_Detector-v2_Upgraded-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Intrusion Detector v2 (Upgraded)"></a>
@@ -29,7 +30,7 @@ legacy adapter preserves its models and predictions without exposing server file
 | Explanations | Class score charts and connection features | Class scores, global SHAP and local waterfalls |
 | Evidence | Historical notebook results | Versioned v3 metrics, confusion matrices, validation tradeoffs and KDDTest-21 |
 | Hosted traffic view | Session-local synthetic demo, original rule scoring | Synthetic demo or bounded uploaded access logs, filters and IP masking |
-| Dataset | NSL-KDD | NSL-KDD; newer-dataset training still pending |
+| Dataset | NSL-KDD | NSL-KDD; CIC-IDS2017 remains a separate offline study |
 
 **v1 and v2 name the app editions.** Both currently use NSL-KDD. The evaluation
 v2/v3 references below name research protocols, not additional app editions.
@@ -52,6 +53,35 @@ was frozen before benchmark scoring. KDDTest-21 is a dependent harder subset,
 not external validation. Minority-category performance, prior test inspection,
 benchmark age, and train/test feature overlaps remain limitations.
 [Protocol and verification](docs/evaluation_v3_smoke_study.md).
+
+## CIC-IDS2017 Research Baseline
+
+The completed **CNS2022 corrected CIC-IDS2017** study uses 80 predictors,
+temporal fit/validation/test partitions and dependency-group overlap purging.
+Logistic Regression won the fixed validation comparison against a prior baseline
+and two bounded LightGBM candidates. Its model and cutoff were frozen before
+Friday test scoring. These results are not directly comparable with NSL-KDD.
+
+| Archived Friday test measure | Row-based | Dependency-group-balanced |
+|---|---:|---:|
+| F1 | 94.70% | 93.43% |
+| False-positive rate | 4.40% | 2.69% |
+| Botnet binary detection recall | 0.00% | 0.00% |
+| Portscan binary detection recall | 91.63% | 20.49% |
+
+**Important gaps:** all 736 Botnet records were missed. Repeated scan records
+inflate row-level Portscan performance, and DDoS dominates attack-containing
+test groups. This is a retrospective attack-shift benchmark, not evidence of
+reliable production detection. The known test results must not guide a new
+claim of untouched holdout performance.
+
+[Study, reference cutoff and limitations](docs/cicids2017_baseline.md) |
+[Aggregate results and provenance](docs/cicids2017_baseline.json) |
+[Verification-first runner](docs/cicids2017_binary.md).
+This release contains research code and aggregate evidence, not raw captures,
+row-level predictions or a trained CIC bundle. Corrected-data redistribution
+permissions remain unresolved. Both live apps and the original edition are
+unchanged; CTU experiments are excluded from this baseline.
 
 ## Intrusion Detector v2 (Upgraded)
 
@@ -81,8 +111,8 @@ is preserved separately from the
 [Intrusion Detector v2 on main](https://github.com/gokul-debugger/network-intrusion-detection-system/tree/main).
 Further changes are developed and tested on feature branches before promotion.
 The current upgrade includes LightGBM, threshold tuning, harder-subset evaluation,
-SHAP and the richer dashboard. A separate newer-dataset edition is still pending;
-publishing this reference upgrade does not make NSL-KDD modern traffic.
+SHAP and the richer dashboard. The separate CIC-IDS2017 baseline is research-only;
+it does not replace the NSL-KDD models or turn either app into a modern-data IDS.
 
 ## Project Goals
 
@@ -363,12 +393,14 @@ The web traffic monitor is intentionally log-based rather than packet-capture-ba
 - [x] Add validation-only threshold tuning for binary detection
 - [x] Build a richer, deployment-safe reference Streamlit dashboard
 - [x] Publish and verify separate original-model and upgraded Streamlit apps
-- [ ] Train/evaluate a separate newer-data workflow, such as UNSW-NB15 or CIC-IDS2017
+- [x] Complete a separate corrected CIC-IDS2017 offline baseline with group-aware evaluation
+- [ ] Independently validate newer-data detection gaps before any dashboard promotion
 - [ ] Package the local dashboard for installation through PyPI
 
-Completed entries concern the upgraded NSL-KDD reference workflow on `main`.
-They do not mean the modern-data edition is finished or the original branch has
-been replaced. See the [staged roadmap](docs/upgrade_roadmap.md).
+The dashboard entries concern the NSL-KDD reference workflow; the CIC-IDS2017
+entry concerns a separate offline study. Neither means a modern-data app is
+finished or the original branch has been replaced.
+See the [staged roadmap](docs/upgrade_roadmap.md).
 
 ## Author
 

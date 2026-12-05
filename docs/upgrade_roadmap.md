@@ -9,7 +9,7 @@ Maintain two usable editions in this repository, not merely a recovery copy:
 
 | Branch | Responsibility |
 |---|---|
-| `main` | The default upgraded NSL-KDD reference edition, including the hosted dashboard; newer-data research remains pending |
+| `main` | The default upgraded NSL-KDD reference edition and hosted dashboard; newer-data studies stay separate from deployed models |
 | `legacy/nsl-kdd` | The original NSL-KDD edition with its own runnable notebook/demo workflow |
 | `feature/modern-upgrade` | Existing Streamlit hosting ref, synchronized with the tested release promoted to `main` |
 
@@ -47,7 +47,7 @@ of Git branch. Every study's archived source and manifest identify its actual co
 | 1 | Optional LightGBM, validation-only threshold/model selection, harder-subset evaluation, regression tests | Implemented and checked locally; see the separate v3 smoke-study note |
 | 2 | SHAP explanations for the selected supported model family | Implemented as separate bounded, verified exports; see [the protocol](explainability.md) |
 | 3 | Richer, deployment-safe Streamlit dashboard with evidence views and validated inputs | Implemented as the separately deployed NSL-KDD reference preview; see [dashboard notes](dashboard.md) |
-| 4 | A modern dataset with its own schema, provenance, split, and models | Planned |
+| 4 | A modern dataset with its own schema, provenance, split, and models | Corrected CIC-IDS2017 offline baseline completed; [evidence and limitations](cicids2017_baseline.md); no app promotion |
 | 5 | Installable dashboard/CLI distribution and hosted stable app | Both hosted editions verified; PyPI packaging still planned |
 
 ### Model Evidence
@@ -88,6 +88,13 @@ visitor logs in repository history. Do not describe uploaded logs as automatic
 monitoring of a visitor's website.
 
 ### Modern Data
+
+The [CNS2022 corrected CIC-IDS2017 baseline](cicids2017_baseline.md) now records
+the separate dataset audit, temporal/group-aware protocol, fixed candidate
+comparison and frozen results. It is research-only: Botnet misses and weak
+group-balanced Portscan recall block broad detection claims. Both live apps
+remain NSL-KDD. CTU work is frozen and excluded; further datasets, training and
+deployment are not implied by packaging the existing baseline.
 
 Prefer one dataset initially, after reviewing its official source and permitted
 use. UNSW-NB15 and CIC-IDS2017 have different schemas and data-collection

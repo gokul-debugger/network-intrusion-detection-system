@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "release_id": "cicids2017-baseline-v1",
+  "status": "completed retrospective offline research baseline; not deployed",
+  "archived_evaluation_version": "cicids2017-binary-v1-draft",
+  "completed_utc": "2026-12-01T13:45:47.918738+00:00",
+  "dataset": "CIC-IDS2017, CNS2022 corrected release",
+  "archive_sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+  "membership_sha256": "0077b84fe43002baf94e0f8129f986191945cecd437b8415663a5c18dee9a3a8",
+  "cohort": {
+    "raw_rows": 2099976,
+    "quarantined_rows": 5,
+    "overlap_purged_rows": 123103,
+    "retained_rows": 1976868,
+    "fit": {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "rows": 1102363,
+      "groups": 883994
+    },
+    "validation": {
+      "days": [
+        "Thursday"
+      ],
+      "rows": 326948,
+      "groups": 257457
+    },
+    "test": {
+      "days": [
+        "Friday"
+      ],
+      "rows": 547557,
+      "groups": 324305
+    }
+  },
+  "protocol": {
+    "attempted_policy": "observed-behaviour",
+    "workers": 2,
+    "include_lightgbm": true,
+    "seed": 42,
+    "predictors": 80,
+    "ports_included": false,
+    "selection_metric": "validation dependency-group-balanced F1",
+    "fit_weighting": "Equal total mass per fitting dependency group; weights normalized to mean one. No extra class balancing.",
+    "refit_on_validation": false,
+    "test_used_for_selection": false,
+    "automatic_promotion": false
+  },
+  "selection": {
+    "model": "Logistic Regression",
+    "threshold": 0.011275872858215935,
+    "candidates": [
+      {
+        "model": "Prior baseline",
+        "threshold": 0.03697774774806205,
+        "eligible": true,
+        "validation_row_f1": 0.2973010272501204,
+        "validation_group_balanced_f1": 0.0455061135296769
+      },
+      {
+        "model": "Logistic Regression",
+        "threshold": 0.011275872858215935,
+        "eligible": true,
+        "validation_row_f1": 0.5709038408458779,
+        "validation_group_balanced_f1": 0.4802264998108688
+      },
+      {
+        "model": "LightGBM 15 leaves",
+        "threshold": 5.492038919401964e-06,
+        "eligible": true,
+        "validation_row_f1": 0.4157144008381014,
+        "validation_group_balanced_f1": 0.24928496767878358
+      },
+      {
+        "model": "LightGBM 31 leaves",
+        "threshold": 8.217222988474598e-06,
+        "eligible": true,
+        "validation_row_f1": 0.019193402453314346,
+        "validation_group_balanced_f1": 0.07040403396165969
+      }
+    ]
+  },
+  "selected_validation": {
+    "rows": 326948,
+    "groups": 257457,
+    "threshold": 0.011275872858215935,
+    "row_metrics": {
+      "confusion": {
+        "tn": 259639,
+        "fp": 10222,
+        "fn": 30198,
+        "tp": 26889
+      },
+      "accuracy": 0.876371777775059,
+      "precision": 0.7245560615450944,
+      "recall": 0.4710179200168164,
+      "f1": 0.5709038408458779,
+      "false_positive_rate": 0.03787875980597419,
+      "average_precision": 0.4755866041638239,
+      "roc_auc": 0.605035576080726
+    },
+    "group_balanced_metrics": {
+      "confusion": {
+        "tn": 309916.8928845202,
+        "fp": 9418.838329178743,
+        "fn": 2230.6846514055355,
+        "tp": 5381.584135586573
+      },
+      "accuracy": 0.9643688813494511,
+      "precision": 0.36361017047981314,
+      "recall": 0.7069619171596591,
+      "f1": 0.4802264998108688,
+      "false_positive_rate": 0.029495096879326894,
+      "average_precision": 0.37423789210575475,
+      "roc_auc": 0.8887545532129518
+    },
+    "group_support": {
+      "benign_groups": 251465,
+      "attack_groups": 5997,
+      "mixed_target_groups": 5,
+      "largest_group_rows": 14096,
+      "largest_group_row_fraction": 0.04311388967052865
+    },
+    "weighting": "Each dependency group has equal total mass; weighted confusion values are not row counts.",
+    "uncertainty": "No independent-row confidence intervals or bootstrap estimates are computed.",
+    "per_category": {
+      "BENIGN": {
+        "rows": 269861,
+        "groups": 251465,
+        "measure": "false_positive_rate",
+        "row_rate": 0.03787875980597419,
+        "group_balanced_rate": 0.029495096879389497
+      },
+      "Infiltration": {
+        "rows": 36,
+        "groups": 7,
+        "measure": "attack_detection_recall",
+        "row_rate": 0.2222222222222222,
+        "group_balanced_rate": 0.07923169267707084
+      },
+      "Infiltration - Portscan": {
+        "rows": 56947,
+        "groups": 5886,
+        "measure": "attack_detection_recall",
+        "row_rate": 0.47185979946265827,
+        "group_balanced_rate": 0.71850609925782
+      },
+      "Web Attack - Brute Force": {
+        "rows": 73,
+        "groups": 73,
+        "measure": "attack_detection_recall",
+        "row_rate": 0.0,
+        "group_balanced_rate": 0.0
+      },
+      "Web Attack - SQL Injection": {
+        "rows": 13,
+        "groups": 13,
+        "measure": "attack_detection_recall",
+        "row_rate": 0.7692307692307693,
+        "group_balanced_rate": 0.7692307692307692
+      },
+      "Web Attack - XSS": {
+        "rows": 18,
+        "groups": 18,
+        "measure": "attack_detection_recall",
+        "row_rate": 0.0,
+        "group_balanced_rate": 0.0
+      }
+    }
+  },
+  "test": {
+    "selected_threshold": {
+      "rows": 547557,
+      "groups": 324305,
+      "threshold": 0.011275872858215935,
+      "row_metrics": {
+        "confusion": {
+          "tn": 279750,
+          "fp": 12861,
+          "fn": 14084,
+          "tp": 240862
+        },
+        "accuracy": 0.9507905113074986,
+        "precision": 0.9493108626336595,
+        "recall": 0.9447569289182808,
+        "f1": 0.947028421232668,
+        "false_positive_rate": 0.04395255133949168,
+        "average_precision": 0.9802439282747245,
+        "roc_auc": 0.9862372867846304
+      },
+      "group_balanced_metrics": {
+        "confusion": {
+          "tn": 425494.5014605031,
+          "fp": 11767.347748353006,
+          "fn": 3289.9216566498785,
+          "tp": 107005.2291336123
+        },
+        "accuracy": 0.9725010009824965,
+        "precision": 0.9009253814536057,
+        "recall": 0.9701716563867253,
+        "f1": 0.9342671726043038,
+        "false_positive_rate": 0.026911443954334983,
+        "average_precision": 0.9852286206196404,
+        "roc_auc": 0.9925573156555775
+      },
+      "group_support": {
+        "benign_groups": 259067,
+        "attack_groups": 65408,
+        "mixed_target_groups": 170,
+        "largest_group_rows": 139618,
+        "largest_group_row_fraction": 0.25498349943476206
+      },
+      "weighting": "Each dependency group has equal total mass; weighted confusion values are not row counts.",
+      "uncertainty": "No independent-row confidence intervals or bootstrap estimates are computed.",
+      "per_category": {
+        "BENIGN": {
+          "rows": 292611,
+          "groups": 259067,
+          "measure": "false_positive_rate",
+          "row_rate": 0.04395255133949168,
+          "group_balanced_rate": 0.02691144395429923
+        },
+        "Botnet": {
+          "rows": 736,
+          "groups": 736,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.0,
+          "group_balanced_rate": 0.0
+        },
+        "DDoS": {
+          "rows": 95144,
+          "groups": 63178,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.9996531573194316,
+          "group_balanced_rate": 0.9996064167280815
+        },
+        "Portscan": {
+          "rows": 159066,
+          "groups": 1494,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.9162926080997825,
+          "group_balanced_rate": 0.20485271606384167
+        }
+      }
+    },
+    "default_0_5": {
+      "rows": 547557,
+      "groups": 324305,
+      "threshold": 0.5,
+      "row_metrics": {
+        "confusion": {
+          "tn": 291510,
+          "fp": 1101,
+          "fn": 101938,
+          "tp": 153008
+        },
+        "accuracy": 0.8118205045319483,
+        "precision": 0.9928557060262542,
+        "recall": 0.6001584649298283,
+        "f1": 0.7481047780860764,
+        "false_positive_rate": 0.003762674677301947,
+        "average_precision": 0.9802439282747245,
+        "roc_auc": 0.9862372867846304
+      },
+      "group_balanced_metrics": {
+        "confusion": {
+          "tn": 436329.73802095186,
+          "fp": 932.1111879190059,
+          "fn": 3976.7552773239177,
+          "tp": 106318.39551300768
+        },
+        "accuracy": 0.9910349671993052,
+        "precision": 0.9913090276531911,
+        "recall": 0.9639444232241576,
+        "f1": 0.9774352357943978,
+        "false_positive_rate": 0.002131700237753319,
+        "average_precision": 0.9852286206196404,
+        "roc_auc": 0.9925573156555775
+      },
+      "group_support": {
+        "benign_groups": 259067,
+        "attack_groups": 65408,
+        "mixed_target_groups": 170,
+        "largest_group_rows": 139618,
+        "largest_group_row_fraction": 0.25498349943476206
+      },
+      "weighting": "Each dependency group has equal total mass; weighted confusion values are not row counts.",
+      "uncertainty": "No independent-row confidence intervals or bootstrap estimates are computed.",
+      "per_category": {
+        "BENIGN": {
+          "rows": 292611,
+          "groups": 259067,
+          "measure": "false_positive_rate",
+          "row_rate": 0.003762674677301947,
+          "group_balanced_rate": 0.0021317002377506276
+        },
+        "Botnet": {
+          "rows": 736,
+          "groups": 736,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.0,
+          "group_balanced_rate": 0.0
+        },
+        "DDoS": {
+          "rows": 95144,
+          "groups": 63178,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.9963949381989405,
+          "group_balanced_rate": 0.9964735995435492
+        },
+        "Portscan": {
+          "rows": 159066,
+          "groups": 1494,
+          "measure": "attack_detection_recall",
+          "row_rate": 0.3659298655903839,
+          "group_balanced_rate": 0.06484535814710529
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "pyarrow": "24.0.0",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0",
+      "lightgbm": "4.7.0"
+    }
+  },
+  "runtime_source_sha256": {
+    "src/cicids2017.py": "03c5f33d0d1f63dc2251c013f63a601e484d829d3a8b4332a4818eafed24abb0",
+    "src/cicids2017_protocol.py": "efc8e54ce2d828c9f0e955b45b2ec82eb0ecdcb499b578bbf0bb05be813f0ef7",
+    "src/cicids2017_metrics.py": "b995a228f448d876424d61b6f8845bdde6d6c42516c3aebaef742763ebddbbf8",
+    "src/cicids2017_binary.py": "a4fd8c2ab7a3f7ae4191f3d0612e36bbb4bd6ee8d49699da78896689605e32b9",
+    "scripts/evaluate_cicids2017.py": "ef79c6ccd90a4a8b7627a0fbb96bc996b5d163712b20eebde64557503ff643d9",
+    "requirements-cicids2017.txt": "ba4df6bf3bc310219a0ea52a79384a06f4e1eff880a584e9b6665603348aeef2"
+  },
+  "evidence_sha256": {
+    "COMPLETE.json": "efc5708c84189e3136d612825c241a1cdf7df2c1311c2f5c8bb0bfdec0ed960e",
+    "SELECTION_FROZEN.json": "7c0b22a2a8335d347bfb20e89c02d8476a069adb71def031870ba1373d588e40",
+    "selection.json": "111561a61bc301fecd735908b5ec2ef0b71454f7f7b0b6509c72b6ac33ce0683",
+    "test_metrics.json": "9c6779471244acbbbda48316ba164b46488f547711cc479e13442ab7a328220a",
+    "plan.json": "1c2f22edb957833faa86cf77f681c7d67e1a9cc025d80450e8abe73ea1723c0e"
+  },
+  "limitations": [
+    "Retrospective capture-day and attack-shift challenge, not independent production validation.",
+    "All 736 held-out Botnet records were missed; no Botnet fitting or validation support.",
+    "Portscan binary recall is 91.63% by row but only 20.49% with dependency-group balancing.",
+    "The largest Portscan dependency group contains 139618 of its 159066 test records.",
+    "DDoS accounts for 63178 of 65408 attack-containing test dependency groups.",
+    "Validation Web Attack - Brute Force and Web Attack - XSS binary recall is zero.",
+    "No exact Portscan fitting or validation examples; Infiltration - Portscan is a distinct category.",
+    "The test has already been inspected; future informed choices are post-hoc, not fresh holdout evidence.",
+    "No independent-row confidence intervals or claims of packet-level independence.",
+    "These CIC-IDS2017 scores must not be ranked against NSL-KDD app scores as a controlled comparison."
+  ],
+  "distribution": {
+    "contents": [
+      "code",
+      "documentation",
+      "aggregate metrics"
+    ],
+    "public_dataset_redistribution_cleared": false,
+    "raw_data_included": false,
+    "row_predictions_included": false,
+    "model_bundle_included": false,
+    "ctu_work_included": false
+  }
+}
