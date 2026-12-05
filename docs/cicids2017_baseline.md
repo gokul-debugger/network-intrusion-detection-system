@@ -1,9 +1,9 @@
 # Corrected CIC-IDS2017 research baseline
 
-Release ID: `cicids2017-baseline-v1`. Training completed on 1 December 2026;
-the results were independently checked on 2 December. This release packages
-existing code and aggregate evidence. It does not train again, deploy a model,
-or replace either NSL-KDD app. CTU experiments are outside this release.
+This offline binary study evaluates the CNS2022 corrected CIC-IDS2017 release
+under temporal and attack-family shift. Training completed on 1 December 2026;
+a separate numerical verification was completed on 2 December. The result
+summary is identified as `cicids2017-baseline-v1`.
 
 **Conclusion:** Logistic Regression won the validation comparison. High test
 aggregates conceal complete Botnet misses and weak coverage of diverse scans.
@@ -110,10 +110,10 @@ substituted for the primary policy. This contrast demonstrates cutoff transfer
 limits under a changed attack mixture. Friday is now inspected: later informed
 choices are post hoc and need untouched independent evaluation for new claims.
 
-## Code, verification and distribution
+## Reproduction and Verification
 
 - [Preparation and temporal grouping](cicids2017_protocol.md).
-- [Runner and verification-only command](cicids2017_binary.md).
+- [Runner and verification-first command](cicids2017_binary.md).
 - [Machine-readable aggregates](cicids2017_baseline.json), including the frozen
   selection, the 0.5 reference, runtime versions and archived evidence hashes.
 - Synthetic preprocessing, grouping, metric and runner tests require no dataset
@@ -121,21 +121,23 @@ choices are post hoc and need untouched independent evaluation for new claims.
   not train against the research dataset.
 
 The runner requires separately supplied immutable daily CSVs and a completed,
-hash-approved frozen membership package. This release does not include a
+checksum-identified frozen membership package. The public source does not include a
 one-command full-cohort membership materializer or downloadable trained model.
-Its default CLI path verifies inputs without fitting; `--execute` is an explicit
-gate for a new study, never part of installation or deployment.
+Its default CLI path verifies inputs without fitting; `--execute` explicitly
+starts a new study. Research execution is separate from application installation.
 
-The original local verification reproduced cutoff choices and row/group/family
+The separate verification reproduced cutoff choices and row/group/family
 metrics and checked alignment and completion hashes without refitting. The
-archived execution ID remains `cicids2017-binary-v1-draft`; packaging does not
-rename that history or imply a new evaluation. The public-sized aggregate file
-has no local paths, flow identifiers, predictions or fitted parameters. Archived
-evidence and private inputs are not available solely from their digests.
+archived execution ID is `cicids2017-binary-v1-draft`; that exact identifier
+links the recorded source and results. The aggregate file contains metrics and
+provenance, not individual flows or fitted parameters. Source/evidence digests
+identify artifacts but do not make those artifacts publicly downloadable.
 
-Corrected-dataset redistribution permissions remain unresolved. Only code,
-documentation and aggregate metrics are included here. Do not redistribute raw
-captures, row-level prediction tables or trained dataset-derived bundles based
-on the repository's MIT code licence. Preserve the source attributions in the
-dataset metadata. Both live apps, existing models, saved results and notebook
-outputs remain unchanged.
+## Data Access and Attribution
+
+Corrected-dataset redistribution permissions remain unresolved. The repository
+provides code, documentation and aggregate metrics; raw captures, row-level
+predictions and a trained CIC bundle are not distributed. The MIT software
+licence does not grant rights to source data or derived assets. Dataset source
+identities, all three research citations and the recorded permission status are
+in [the dataset metadata](cicids2017_release.json).

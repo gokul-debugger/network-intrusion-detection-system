@@ -1,17 +1,17 @@
 # CIC-IDS2017 binary runner
 
-Status: the [completed research baseline](cicids2017_baseline.md) uses this runner
-and the [frozen preparation protocol](cicids2017_protocol.md). The archived
-evaluation ID remains `cicids2017-binary-v1-draft`; it is not renamed to suggest a
-new execution. This is separate from the NSL-KDD evaluations and app editions.
-Preparing or verifying the runner does not fit a model or promote one to an app.
+The binary runner verifies and evaluates the cohort defined by the
+[preparation protocol](cicids2017_protocol.md). It produced the
+[completed research baseline](cicids2017_baseline.md), whose archived evaluation
+ID is `cicids2017-binary-v1-draft`. The default command verifies inputs; fitting
+requires the explicit `--execute` option. App installation does not execute it.
 
 ## Input and execution gates
 
 Install `requirements-cicids2017.txt` in a research environment. LightGBM also
 requires the platform's OpenMP runtime. There is no automatic download.
 
-Supply a completed frozen membership study, the explicitly approved membership
+Supply a completed frozen membership study, its expected membership
 SHA-256, the immutable five daily CSVs, an explicit attempted-label policy and a
 new output directory **outside the repository and both input directories**.
 The exact command shape for verification is:
@@ -19,7 +19,7 @@ The exact command shape for verification is:
 ```bash
 python scripts/evaluate_cicids2017.py \
   --membership-study /path/to/completed-membership-study \
-  --expected-membership-sha256 APPROVED_SHA256 \
+  --expected-membership-sha256 EXPECTED_MEMBERSHIP_SHA256 \
   --raw-dir /path/to/immutable-daily-csvs \
   --output-dir /path/to/new-binary-study \
   --attempted-policy observed-behaviour
@@ -111,10 +111,10 @@ overwritten, and no old model/result/notebook/app path is an output target.
 Dense batch learning still needs several gigabytes of memory; chunked CSV reading
 does not make Logistic Regression or LightGBM fully out-of-core learners.
 
-Dataset redistribution rights remain unresolved. Do not publish the captures,
-prediction tables or derived model bundle to GitHub/PyPI/the dashboard solely
-because the runner passes tests. CI uses synthetic data only. The separately
-approved real-data execution is reported in the baseline document with its
-failure cases, frozen decision policy and aggregate provenance. The frozen
-membership package and raw inputs must be supplied separately; they are not
-downloaded or distributed by this runner.
+Dataset redistribution rights remain unresolved; the public workflow distributes
+code and aggregate evidence rather than captures, prediction tables or trained
+CIC bundles. CI uses synthetic data only. The completed real-data execution is
+reported in the baseline document with its failure cases, frozen decision policy
+and aggregate provenance. The frozen membership package and raw inputs are
+supplied separately, not downloaded or distributed by this runner. Dataset terms
+and software test results are independent requirements.

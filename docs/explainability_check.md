@@ -1,8 +1,10 @@
 # SHAP Verification Check
 
-The local check reviewed on 22 November 2026 used the exact binary and multiclass
-LightGBM models from the existing completed v3 study. Neither was refitted or
-replaced. The original NSL-KDD edition and default demo remain unchanged.
+This numerical check, reviewed on 22 November 2026, used the exact binary and
+multiclass LightGBM models from the completed NSL-KDD v3 study without refitting.
+It verifies contribution reconstruction and prediction alignment, not new
+detection performance. The [current app](dashboard.md#explanations) exposes
+explanations through its separately verified reference bundle.
 
 ```bash
 python -m pip install -r requirements-explainability.txt
@@ -30,7 +32,8 @@ Reconstruction was independently checked against model outputs for both encoded
 and grouped features, at `atol=1e-5`, `rtol=1e-5`. These are numerical consistency
 checks, not performance improvements or proof of causal relevance.
 
-The full suite passed 150 local tests. Coverage includes supported explainer
+At the time of this check, the suite passed 150 local tests; this is a historical
+count, not the current suite size. Coverage included supported explainer
 families, class order, background provenance, unseen categories, contribution
 aggregation, bounded prediction parallelism, artifact corruption/path checks,
 refusal to refit, failed exports, and existing-figure preservation. The figure
@@ -38,8 +41,8 @@ regression was verified to fail before the isolation fix and pass afterward.
 
 ## Example Figures
 
-These are direct exports from the verified run. They contain no application
-screenshots or cursor overlays. The complete local package includes separate
+These are direct scientific figure exports from the verified run, not application
+screenshots. The complete local package includes separate
 global and local plots for every explained output.
 
 ### Binary Global Importance
@@ -81,6 +84,7 @@ a9b397c389b9f6b9a268ed04a42096fff86b8405b6609c20790db40be657efdb
 
 The ignored local export contains sampled source positions, contribution arrays,
 predictions, diagnostics, hashes, exact top-level dependency versions, and archived
-implementation. This note and its two illustrations do not make the full model
-bundle available to a fresh checkout. Dashboard integration, newer-dataset
-training, package distribution, and hosted deployment remain separate work.
+implementation. The full research export is separate from the
+[application bundle](dashboard.md#release-assets), which supplies the runtime
+assets needed by a source checkout. The [CIC study](cicids2017_baseline.md) uses
+a different schema and is not explained by this export.

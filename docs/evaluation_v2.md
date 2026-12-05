@@ -1,7 +1,7 @@
 # Evaluation v2: training-only selection
 
-V2 is a separate, retrospective NSL-KDD benchmark. It does not replace the saved
-demo models, historical reports, or notebook outputs. The original notebooks
+Evaluation v2 is a retrospective NSL-KDD benchmark protocol, not app edition v2.
+It provides training-data group-aware candidate selection. The original notebooks
 compared models using official test scores and selected their saved models from
 those results. Their existing results remain historical; v2 cannot make previously
 inspected data newly unseen or provide independent external validation.
@@ -106,8 +106,8 @@ integrity, and output protection. Full benchmark runs are separate local checks.
 V2 is post-hoc methodological repair, not evidence that the historical test set
 became independent again. Rare U2R validation support is small, so model rankings
 can be unstable. A training/validation split does not eliminate the benchmark's
-age or distribution shift. There are no uncertainty or clinical/operational
-guarantees. `KDDTest-21` overlaps the official test benchmark and must not be
+age or distribution shift. Uncertainty and operational effectiveness are not
+established. `KDDTest-21` overlaps the official test benchmark and must not be
 presented as a new independent dataset. The access-log monitor remains a separate,
 rule-based demonstration, not a live application of the NSL-KDD model.
 

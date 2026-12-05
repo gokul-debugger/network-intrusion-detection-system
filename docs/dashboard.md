@@ -1,132 +1,159 @@
-# Reference Dashboard
+# Application Guide
 
-The default source entrypoint is `app/modern_app.py` on `main`.
-The existing Streamlit app tracks `feature/modern-upgrade`, synchronized with
-this tested release on `main`; its URL does not change during promotion.
-It is a richer, interactive preview using the frozen **NSL-KDD v3** reference
-models. It is not a completed newer-dataset edition or a production IDS.
-The original local `app/app.py`, models, notebooks, results, and
-`legacy/nsl-kdd` edition are preserved. The upgraded reference release is now
-the default on `main`; this does not complete the newer-dataset research stage.
+[Open Intrusion Detector v2](https://network-intrusion-monitor.streamlit.app/) |
+[Documentation index](README.md)
 
-## Workspace
+Intrusion Monitor's current app combines NSL-KDD connection scoring, SHAP
+explanations, benchmark evidence and independent web-log inspection. Its
+LightGBM pipelines and decision policy come from evaluation protocol v3.
+The corrected CIC-IDS2017 study has its own [research workflow](cicids2017_baseline.md);
+it is not an input mode supported by this app.
 
-- **Connections:** labelled reference examples, a complete 41-feature manual
-  form, and bounded CSV batches. Binary and multiclass outputs remain independent;
-  disagreements are visible. Unseen categories are disclosed. A session threshold
-  override never changes the frozen benchmark policy or published metrics.
-- **Traffic logs:** immediate synthetic traffic using reserved documentation IPs,
-  plus common/combined Apache/Nginx log uploads. Rule scores are separate from
-  ML predictions and do not automatically block requests. IP display masking is
-  enabled by default. Actual unique-IP counts are computed before masking.
-- **Model evidence:** balanced precision/recall/F1 reporting, class support,
-  confusion matrices, the harder dependent subset, validation threshold tradeoffs,
-  original source hashes, and known limitations.
-- **Explanations:** global SHAP reference importance and on-demand single-connection
-  explanations from the selected fitted model. Units, background, output class,
-  and reconstruction error are explicit. Visitor-specific explanations are cached
-  only in that visitor's session, with a four-entry limit.
+## Connections
+
+Choose a labelled reference example, enter a connection manually, or upload a
+CSV containing exactly the 41 NSL-KDD predictors. The download template supplies
+the expected columns. CSV column order may vary; duplicate or extra columns,
+including target labels and difficulty, are rejected.
+
+The binary model predicts normal versus attack. An independent category model
+predicts `normal`, `dos`, `probe`, `r2l` or `u2r`. Disagreements are shown rather
+than forcing the two outputs to agree. Unseen categorical values are disclosed
+and encoded using the fitted pipeline's unknown-category policy.
+
+The default binary threshold is `0.16900582783750193`, selected on training-data
+validation. The decision-policy panel offers a session-only override. This
+changes the current prediction, not the published metrics or model weights.
+Class scores are not calibrated probabilities of real-world maliciousness.
+
+## Explanations
+
+Global importance shows the recorded mean absolute grouped SHAP contributions.
+Local waterfalls explain one selected output, using a declared training
+background. Binary LightGBM explanations use attack log-odds; multiclass
+explanations use raw class margins, not probability points.
+
+The feature contributions and baseline reconstruct the selected model output
+within checked numerical tolerances. They describe the model's computation,
+not causal effects or confirmation of an attack. Visitor-specific explanation
+results have a session cache limited to four entries.
+[Explanation methods](explainability.md) | [Recorded verification](explainability_check.md).
+
+## Model Evidence
+
+The evidence page contains class support, precision/recall/F1, confusion
+matrices, validation threshold tradeoffs and model/data provenance. The full
+test and KDDTest-21 views use the same frozen models and policy.
+
+KDDTest-21 is a dependent harder subset. Prior test inspection, overlapping
+feature vectors, benchmark age and limited R2L/U2R detection prevent treating
+these results as independent production validation.
+[NSL-KDD benchmark results](evaluation_v3_smoke_study.md).
+
+## Traffic Logs
+
+Synthetic traffic is available immediately. Uploaded common/combined
+Apache/Nginx-style logs can be filtered by suspicious paths, HTTP errors and
+minimum rule score. IP display masking is enabled by default; unique-address
+counts are computed before display masking.
+
+Scores are transparent sums of conditions such as suspicious paths and error
+statuses. They are not ML attack probabilities, and legitimate requests may
+match. The monitor does not block requests or automatically connect to a website.
+HTTP access logs do not supply the NSL-KDD classifier's 41 connection features.
 
 ## Data Handling
 
-Uploads are UTF-8 text, at most 2 MiB. Connection batches contain exactly the
-41 features and at most 500 rows. Labels/difficulty, duplicate columns, missing
-values, invalid indicators/rates, non-finite values, and oversized counts are
-rejected rather than silently imputed. Numeric counts have a declared input
-ceiling of 1e12. Log uploads accept at most 5,000 nonblank lines, with malformed
-rows counted and excluded. No archive uploads, URL fetches, server-path selection,
-model uploads, packet capture, arbitrary file writes, or background log persistence
-are exposed.
-Log dates outside 1970-2100 are rejected as unsupported rather than allowed to
-overflow timestamp conversion.
+| Input | Limits and checks |
+|---|---|
+| Connection CSV | UTF-8, 2 MiB maximum, 1-500 rows, exactly 41 predictors |
+| Access log | UTF-8, 2 MiB maximum, up to 5,000 nonblank lines |
+| Numeric predictors | Finite values, validated indicators/rates and count ceiling of 1e12 |
+| Log dates | Supported years 1970-2100; invalid records are counted and excluded |
 
-The public model resources are shared and immutable after load; prediction/SHAP
-access is serialized with a resource lock and uses bounded worker settings.
-User uploads/results are not placed in global Streamlit data caches. Session
-clearing removes application-private values and resets upload widgets. These
-controls do not promise forensic erasure from a browser/provider or production
-security guarantees. Only upload logs you are authorized to process, after
-removing sensitive content. CSV exports neutralize spreadsheet-formula prefixes.
+Missing or invalid connection values are rejected rather than silently imputed.
+Archives, URL fetching, host file-path selection, model uploads and packet capture
+are not available. Exported CSV cells are protected against formula-prefix
+interpretation by spreadsheet applications.
+
+Uploaded content and derived results remain in the visitor's session and are
+not written to shared server files or global data caches. Public model resources
+are immutable after loading; predictions and explanations use a resource lock
+and bounded workers. Clear session data removes app-private session values and
+resets upload widgets. This is not a guarantee of forensic erasure from the
+browser or hosting provider. Sensitive logs require appropriate authorization
+and redaction before upload.
+
+## Local Installation
+
+From a source checkout, in an activated Python 3.12 environment:
+
+```bash
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/modern_app.py
+```
+
+The included reference bundle supplies models, examples and evidence; startup
+does not train, download datasets or regenerate notebooks. The supported
+installation is from source; a PyPI distribution is not currently available.
+
+LightGBM requires OpenMP. Linux dependencies are listed in
+[packages.txt](../packages.txt); other platforms are covered by the
+[official installation guide](https://lightgbm.readthedocs.io/en/stable/Installation-Guide.html).
+The included Codespaces configuration uses Python 3.12, installs these runtime
+dependencies and forwards port 8501. Codespaces is a development environment,
+not the public hosting service.
 
 ## Release Assets
 
-`dashboard_assets/reference_v1/` contains an explicit, checksum-verified release
-bundle: the selected v3 pipelines, category-balanced demonstration rows, training
-SHAP background, frozen evidence, global SHAP importance, and a display subsample
-of the validation curve. The exact selected threshold is retained. Demo rows
-are the first ten available test records per category, not an accuracy sample.
-Deployment model copies use lossless xz compression. The source study hashes are
-retained, learned weights are not quantized, and predictions are checked against
-the original models after compression.
+`dashboard_assets/reference_v1/` is the bundle directory name, not the app's
+edition number. It contains the v3-selected pipelines, demonstration inputs,
+training SHAP background, evidence, importance tables and a display subsample of
+the validation curve. Demonstrations use the first ten available test records
+per category and are not an accuracy sample.
 
-The application loads only repository-owned model bytes whose checksums match
-the release manifest, with recorded dependency/Python compatibility checks.
-Joblib artifacts can execute code and are trusted because they are owned release
-assets, not because hashes make arbitrary model authors safe. Uploaded data never
-reaches a model-deserialization path.
+Models use lossless xz compression. The loader checks required files, checksums,
+Python major/minor and recorded package versions before using trusted
+repository-owned model bytes. Pickle/joblib loading can execute code; checksums
+verify identity but do not establish trust in an arbitrary model producer.
+Public inputs never enter a model-deserialization path.
 
-The bundle is exported once from the original completed v3 and SHAP packages,
-without fitting or overwriting either:
+For maintainers reproducing a bundle from a trusted completed study:
 
 ```bash
 python -B scripts/export_dashboard_bundle.py --trust-local-models
 ```
 
-Existing output destinations are refused. Another bundle needs a fresh path and
-a deliberately reviewed application reference. The original `Models/` directory
-and ignored research studies remain untouched. This small release bundle is
-tracked separately so a clean hosted checkout has working model assets.
+This is a release-build operation, not an installation step. Existing output
+destinations are refused. Source studies and deployment bundles are separate
+artifacts with recorded provenance.
 
-## Local Launch
+## Deployment
 
-Use Python 3.12 and the deployment dependencies, separately from research setup:
+The existing Streamlit deployment configuration is:
 
-```bash
-python -m pip install -r app/requirements.txt
-streamlit run app/modern_app.py
-```
+| Setting | Value |
+|---|---|
+| Repository | `gokul-debugger/network-intrusion-detection-system` |
+| Hosting ref | `feature/modern-upgrade` |
+| Entrypoint | `app/modern_app.py` |
+| Python | 3.12 |
+| Python dependencies | `app/requirements.txt` |
+| Linux dependencies | Root `packages.txt` |
 
-The runtime does not fetch data, fit models, regenerate notebooks, or require a
-second terminal/simulator. Synthetic logs and examples are immediately available.
-No secrets are required by this application. SHAP is computed only on request.
+The stable source lives on `main`; the hosting ref controls the existing app's
+deployed checkout independently. Both editions' coordinates are documented in
+[the edition guide](dashboard_editions.md#deployment-configuration).
+No application secrets are required. Root Streamlit configuration enables
+XSRF/CORS protections, bounds uploads, disables usage telemetry and suppresses
+detailed public exception displays. These controls are not production security
+certification or a measured availability/load guarantee.
 
-The included Codespaces configuration uses the same Python 3.12 runtime and
-`app/requirements.txt`, installs the Linux OpenMP runtime, and forwards port 8501.
-It retains the repository's XSRF/CORS protections. A Codespace preview is a
-development environment, not a permanent public deployment.
+## Attribution
 
-## Hosting
-
-The Streamlit Cloud app must select:
-
-```text
-Repository: gokul-debugger/network-intrusion-detection-system
-Hosting branch: feature/modern-upgrade (same tested release as main)
-Entrypoint: app/modern_app.py
-Python: 3.12
-Dependencies: app/requirements.txt
-```
-
-The root `packages.txt` requests the OpenMP runtime used by LightGBM on Linux.
-
-`.streamlit/config.toml` enables XSRF/CORS protections, limits uploads, disables
-usage telemetry, and suppresses detailed public exception displays. The checked
-Cloud preview is a separate deployment, not a change to any existing hosted app.
-Its live URL is recorded in the README only after the app is actually verified.
-The default `main` edition is the deployed NSL-KDD reference upgrade, not the
-unfinished newer-data study. PyPI distribution is a later packaging step, not hosting.
-The [edition comparison](dashboard_editions.md) records both live apps.
-
-## Attribution and Limits
-
-NSL-KDD source: [University of New Brunswick dataset description](https://www.unb.ca/cic/datasets/nsl.html).
-Dataset paper: M. Tavallaee, E. Bagheri, W. Lu, A. A. Ghorbani, *A detailed analysis
-of the KDD CUP 99 data set*, IEEE CISDA 2009, DOI
-[10.1109/CISDA.2009.5356528](https://doi.org/10.1109/CISDA.2009.5356528).
-The displayed examples/background and models derive from that benchmark.
-The repository's MIT software license is not a claim of ownership of source data.
-
-Historical test inspection, overlapping feature vectors, benchmark age, imperfect
-rare-class performance, uncalibrated model scores, SHAP independence assumptions,
-and web-log rule false positives remain limitations. Neither a successful demo
-nor passing CI establishes operational effectiveness against modern attacks.
+NSL-KDD: [University of New Brunswick dataset description](https://www.unb.ca/cic/datasets/nsl.html).
+M. Tavallaee, E. Bagheri, W. Lu and A. A. Ghorbani, *A detailed analysis of the
+KDD CUP 99 data set*, IEEE CISDA 2009,
+[DOI: 10.1109/CISDA.2009.5356528](https://doi.org/10.1109/CISDA.2009.5356528).
+Examples, explanation backgrounds and models derive from that benchmark.
+The repository's MIT software licence does not relicense source datasets.

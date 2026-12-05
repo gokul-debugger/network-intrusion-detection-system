@@ -1,11 +1,10 @@
 # CIC-IDS2017 preparation and evaluation protocol
 
-Status: historical preparation specification used by the
-[completed research baseline](cicids2017_baseline.md) and its
-[binary runner](cicids2017_binary.md). Its frozen identifier remains
-`cicids2017-cns2022-preparation-v1-draft`. The app edition remains Intrusion
-Detector v2; dataset protocol identifiers do not name app editions. Nothing
-changes the NSL-KDD reference workflow, `legacy/nsl-kdd`, or notebook outputs.
+This protocol defines source validation, predictor preparation and temporal
+dependency-group partitions for the [completed baseline](cicids2017_baseline.md)
+and its [binary runner](cicids2017_binary.md). The archived identifier is
+`cicids2017-cns2022-preparation-v1-draft`. It identifies this research contract,
+not an app edition or a generic adapter for NSL-KDD inputs.
 
 ## Source and permissions
 
@@ -19,11 +18,10 @@ The SHA-256 values freeze the downloaded bytes; they are not publisher signature
 permit reuse/redistribution of its datasets. The corrected archive contains no
 licence or README, and the inspected correction pages supply no separate explicit
 data licence grant. Research use is contemplated by the authors, but public
-redistribution of this corrected release remains unresolved. Do not add raw data,
-rows in examples, or dataset-derived downloadable bundles to GitHub/PyPI without
-a further permissions review. The code's MIT licence does not relicense the data.
-Preserve all three citations in the release identity. No third-party research
-implementation is copied here.
+redistribution of this corrected release remains unresolved. Raw records and
+dataset-derived downloadable bundles are not included in the public source.
+The code's MIT licence does not relicense the data. All three source citations
+are recorded in the release identity.
 
 ## Frozen preparation decisions
 
@@ -50,7 +48,7 @@ implementation is copied here.
 - Preserve `-1` for non-applicable ICMP code/type on non-ICMP flows. For ICMP
   flows, require integer code/type values between zero and 255. Protocol is a
   categorical numeric code, including the audited code 0, not an NSL-KDD token.
-- An explicit `attempted_policy` is mandatory. The proposed primary policy,
+- An explicit `attempted_policy` is mandatory. The baseline's primary policy,
   `observed-behaviour`, maps attempted annotations to BENIGN, following the
   [authors' guidance](https://intrusion-detection.distrinet-research.be/CNS2022/Dataset_Download.html).
   The prespecified `attack-intent` sensitivity maps them to their base attack.
@@ -113,37 +111,37 @@ multiclass results: attack families on Thursday/Friday are absent earlier in the
 week. Report known/unseen categories separately; a later closed-set study needs
 its own group-aware protocol rather than silently switching to random row splits.
 
-## Historical training approval gates
+## Preparation Package
 
-The baseline completed these gates before its December 2026 execution. They
-remain requirements for a separately approved new study, not work performed
-when the source or aggregate evidence is installed or tested:
+The baseline used a completed, write-once preparation package before fitting.
+The [binary runner](cicids2017_binary.md) validates that package and its expected
+membership checksum rather than creating a new split during model selection.
+Its required evidence includes:
 
-1. Review these preparation choices, label policy and permissions limitations.
-2. Materialize a new write-once preparation package with input/code/dependency
-   hashes, quarantine, membership, group support and preservation checks. Freeze
-   it before training; refuse overwriting old studies or deployment assets.
-3. Audit retained support and grouping after the two suspect columns are removed.
-   The earlier 82/84-feature audit counts are not results for this 80/82 profile.
-4. Implement a separately reviewed runner: prior baseline, Logistic Regression
-   and bounded LightGBM candidates, two CPU workers and seed 42. Use validation
-   only for model/threshold selection, then freeze both before test scoring.
-   Preserve the 0.5 comparison and report precision, recall, F1, average precision,
-   false-positive rate, confusion counts and per-class/group support. No accuracy
-   target, operationally optimal threshold, or guaranteed improvement is claimed.
-5. Keep calibration and uncertainty estimation on independent/group-aware
-   training-side data. Never bootstrap repeated flows as independent observations.
+1. Immutable source identities, explicit label policy and dependency versions.
+2. Row membership, quarantine records, overlap exclusions and class/group support.
+3. Audits of retained partitions using the actual 80-predictor primary profile;
+   counts from alternative feature profiles are not interchangeable.
+4. Source snapshots, recorded artifact hashes and a completion manifest.
 
-The richer dashboard, NSL-KDD model bundles and hosted defaults remain unchanged.
-No newer-dataset package is promoted merely because its preprocessing tests pass.
+The public preparation functions define the contract, but the source release
+does not include a one-command full-cohort materializer. Reproduction requires
+the matching external preparation package and immutable daily CSVs.
+
+The completed binary comparison uses a prior baseline, Logistic Regression and
+bounded LightGBM candidates, seed 42 and two workers. Its validation-only model/
+cutoff selection, 0.5 reference and test reports are specified in the runner
+documentation. Independent support remains necessary for uncertainty estimates;
+repeated flows are not independent bootstrap observations.
 
 ## Local verification
 
 ```bash
 MPLBACKEND=Agg python -B -m pytest tests/test_cicids2017.py -p no:cacheprovider -W error::FutureWarning
-MPLBACKEND=Agg python -B -m pytest tests -p no:cacheprovider -W error::FutureWarning
 ```
 
 Tests use synthetic fixtures. Only a transformer is fitted on synthetic rows to
 verify that holdout transformations do not alter training-side statistics.
-No CIC model training occurs, and no downloaded research data are needed in CI.
+This focused module performs no CIC model training. The broader suite also
+contains tiny synthetic model-fitting checks; it needs no downloaded research
+data. [Development and test setup](../CONTRIBUTING.md#tests).

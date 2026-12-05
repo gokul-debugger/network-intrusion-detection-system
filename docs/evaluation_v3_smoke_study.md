@@ -1,8 +1,9 @@
-# V3 Local Benchmark Check
+# Recorded NSL-KDD v3 Benchmark
 
-This records one completed local run reviewed on 22 November 2026. It is not
-external validation, a promoted demo model, or proof of prospective performance.
-The original notebook models/results and the v2 implementation were not replaced.
+This records the completed NSL-KDD study reviewed on 22 November 2026. Its
+selected models supply the current app through a separately verified
+[deployment bundle](dashboard.md#release-assets). The results are retrospective
+benchmark evidence, not external validation or proof of prospective performance.
 
 Command, from the project root:
 
@@ -65,8 +66,8 @@ The write-once local `runs/evaluation_v3/` package contains the archived protoco
 implementation, split membership, threshold curves, candidate and test scores,
 predictions, trusted fitted estimators, decision policy, and completion manifest.
 All 26 recorded artifact hashes were verified after the run. The package is
-ignored by Git; this note does not make its model files available to a clean
-checkout or a hosted app. A tested deployment bundle is separate future work.
+ignored by Git. The application distributes selected reference assets in its
+own checked bundle; the full local research package is not part of that bundle.
 
 Local manifest SHA-256:
 
@@ -79,5 +80,7 @@ reproduction targets. A repeat must use a fresh output path, matching input
 hashes and dependencies, and the archived source. Do not overwrite this run or
 relabel its NSL-KDD evidence as newer-dataset performance.
 
-The combined software suite passed 99 local tests, including real LightGBM smoke
-fits and regression checks. CI is a separate verification, not scientific approval.
+At the time of this benchmark check, the combined software suite passed 99 local
+tests, including tiny LightGBM smoke fits and regression checks. That historical
+count is not the current suite size. CI verifies software behavior, not scientific
+novelty or operational effectiveness.
