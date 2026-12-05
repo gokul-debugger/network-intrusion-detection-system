@@ -1,7 +1,10 @@
 # Evaluation v3: thresholds, LightGBM, and the harder test subset
 
-This is an opt-in, write-once experiment. Original models, reports, v2 code,
-notebooks and outputs, and the Streamlit default are not replaced.
+Evaluation v3 adds validation-selected thresholds, optional LightGBM candidates
+and harder-subset checks to the NSL-KDD research workflow. The
+[recorded v3 study](evaluation_v3_smoke_study.md) supplies the current app's
+reference models. Executing a new study writes a separate artifact package;
+it does not automatically update a deployment bundle.
 
 ## Protocol
 
@@ -76,7 +79,7 @@ predictions use `predict_proba`, identify class 1 through `classes_`, and apply
 `predict()` does not apply the saved custom threshold. Only load trusted model
 files: joblib/pickle artifacts can execute code during deserialization.
 
-## Tests and next stages
+## Tests and Related Workflows
 
 ```bash
 python -B -m pytest tests -p no:cacheprovider
@@ -87,11 +90,12 @@ probabilities, class order, test-load timing, exact harder-subset membership,
 artifact hashes, and preservation. Real LightGBM smoke tests use tiny data, not
 a full benchmark in CI.
 
-Separate future stages: model-appropriate SHAP explanations with explicit output
-units/background data; a richer dashboard and deployment-safe log uploads;
-and a distinct modern-dataset protocol. UNSW-NB15 or CIC-IDS2017 require their
-own feature schema, provenance, split/leakage audit, model fits, and evaluation.
-They cannot be passed directly to an NSL-KDD-trained model.
+The [SHAP workflow](explainability.md) explains selected supported models with
+declared output units and training backgrounds. The [application guide](dashboard.md)
+describes the current dashboard, release bundle and bounded uploads. The
+[corrected CIC-IDS2017 study](cicids2017_baseline.md) has its own feature schema,
+provenance, temporal partitions and evaluation; its data cannot be passed to an
+NSL-KDD model as though the feature contracts were identical.
 
 References: [threshold tuning](https://scikit-learn.org/stable/modules/classification_threshold.html),
 [LightGBM parameters](https://lightgbm.readthedocs.io/en/stable/Parameters.html),

@@ -1,9 +1,10 @@
 # SHAP Explainability v1
 
-This opt-in workflow explains the exact selected models in a completed v3 study.
-It never refits models, changes thresholds, promotes a demo model, modifies a
-notebook, or writes inside the source study. It currently supports the NSL-KDD
-reference workflow on the modern-upgrade branch, not a completed newer-data model.
+This workflow explains the exact selected models in a completed NSL-KDD v3
+study, using their fitted preprocessing and declared output scales. It exports
+to a new artifact package without refitting or writing inside the source study.
+The [current app](dashboard.md#explanations) also provides global and local
+explanation views. CIC feature schemas are not supported by this NSL-KDD adapter.
 
 ## Meaning
 
@@ -95,7 +96,7 @@ training/example hashes and numerical dependency versions must match. Source and
 study integrity are rechecked before writing. Hashes are not signatures or proof
 of a scientifically correct model.
 
-SHAP 0.54.1 requires NumPy 2 and a compatible Python environment. If installing it
+The recorded release uses SHAP 0.54.1 and NumPy 2 in Python 3.12. If installing it
 would change a frozen study's numerical versions, do not silently upgrade that
 study's environment or ignore the version check. Use a separately reviewed
 compatible explainer environment/protocol instead. This implementation is tested
@@ -130,8 +131,9 @@ and symlink aliases. A rendering or write failure can leave a partial directory;
 without the completion manifest it is not a valid export. Use a new path instead
 of overwriting an old package. No original assets or default app behavior change.
 
-Dashboard integration is a later stage. Generating these artifacts does not add
-an explainer page to the currently deployed or legacy Streamlit app.
+The current v2 app uses a separate explanation-ready reference bundle and
+bounded session computations. Generating research exports does not update that
+bundle or the original v1 interface. [Application explanation behavior](dashboard.md#explanations).
 
 References: [TreeExplainer](https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html),
 [LinearExplainer](https://shap.readthedocs.io/en/latest/generated/shap.LinearExplainer.html),
