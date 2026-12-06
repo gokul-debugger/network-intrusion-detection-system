@@ -37,6 +37,22 @@ Passing tests establishes software checks, not scientific novelty, independent
 validation or a production security guarantee. Training commands and their data
 requirements are documented separately in the [research guide](docs/research.md).
 
+## Package Checks
+
+The wheel and source distribution use an explicit application/resource allowlist.
+Build tools are separate from runtime dependencies:
+
+```bash
+python -m pip install -r requirements-packaging.txt
+python -B tests/test_package_build.py
+```
+
+The [package guide](docs/local-package.md) documents building into a new external
+directory and testing an installed wheel outside the checkout. The installed-app
+check is `scripts/check_installed_package.py`; it blocks model fitting and verifies
+predictions, app workspaces, explanations, input handling and session isolation.
+The package workflow runs these checks before a release can reach PyPI.
+
 ## Change Boundaries
 
 - Keep application behavior, research protocol changes and dataset adapters
