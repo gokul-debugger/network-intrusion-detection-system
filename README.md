@@ -49,7 +49,9 @@ listed in [packages.txt](packages.txt). See the
 [LightGBM installation guide](https://lightgbm.readthedocs.io/en/stable/Installation-Guide.html)
 for platform-specific setup.
 
-Installation is currently from a source checkout; PyPI packaging is planned.
+The local dashboard is also packaged as `intrusion-monitor-workbench`, with an
+`intrusion-monitor` launcher. The [package guide](docs/local-package.md) covers
+wheel installation, runtime requirements and launch options.
 [Application setup, input formats and deployment](docs/dashboard.md).
 
 ## Benchmark Evidence

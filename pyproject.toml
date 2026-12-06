@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "intrusion-monitor-workbench"
+dynamic = ["version"]
+description = "A local dashboard for explainable NSL-KDD connection scoring and web-log inspection"
+readme = "docs/package-readme.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gokul Krishna" }]
+keywords = ["intrusion-detection", "network-analysis", "nsl-kdd", "shap", "streamlit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "streamlit==1.67.0",
+  "plotly==6.9.0",
+  "numpy==2.4.6",
+  "pandas==3.0.3",
+  "scipy==1.17.1",
+  "scikit-learn==1.9.0",
+  "joblib==1.5.3",
+  "threadpoolctl==3.6.0",
+  "lightgbm==4.7.0",
+  "shap==0.54.1",
+  "matplotlib==3.10.9",
+]
+
+[project.scripts]
+intrusion-monitor = "intrusion_monitor_workbench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gokul-debugger/network-intrusion-detection-system"
+Documentation = "https://github.com/gokul-debugger/network-intrusion-detection-system/tree/main/docs"
+Issues = "https://github.com/gokul-debugger/network-intrusion-detection-system/issues"
+Source = "https://github.com/gokul-debugger/network-intrusion-detection-system"
+
+[tool.hatch.version]
+path = "src/intrusion_monitor_workbench/__init__.py"
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["src/intrusion_monitor_workbench"]
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = [
+  "pyproject.toml",
+  "hatch_build.py",
+  "src/intrusion_monitor_workbench",
+  "app/requirements.txt",
+  "docs/package-readme.md",
+  "docs/local-package.md",
+  "scripts/check_installed_package.py",
+  "tests/test_package_build.py",
+  "tests/test_package_launcher.py",
+  "LICENSE",
+]

@@ -1,0 +1,88 @@
+name: Package checks and PyPI release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+concurrency:
+  group: package-${{ github.event.release.tag_name || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and test installed package
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install native runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libgomp1
+      - name: Install build tools
+        run: python -m pip install -r requirements-packaging.txt
+      - name: Check build input boundaries
+        run: python -B tests/test_package_build.py
+      - name: Build and validate distributions
+        run: |
+          python -m build --outdir dist
+          python -m twine check dist/*
+      - name: Install the wheel outside the checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/intrusion-wheel"
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip check
+          "$RUNNER_TEMP/intrusion-wheel/bin/intrusion-monitor" --check
+      - name: Check dashboard without fitting
+        working-directory: ${{ runner.temp }}
+        run: >-
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -P
+          "$GITHUB_WORKSPACE/scripts/check_installed_package.py"
+          --report "$RUNNER_TEMP/installed-package.json"
+      - name: Test launcher contracts
+        run: |
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install 'pytest>=8.3,<9'
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -m pytest tests/test_package_launcher.py -p no:cacheprovider
+      - name: Verify release tag
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -c 'import os; from importlib.metadata import version; expected = "v" + version("intrusion-monitor-workbench"); actual = os.environ["RELEASE_TAG"]; assert actual == expected, f"Release tag {actual} does not match {expected}"'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: intrusion-monitor-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish verified distributions
+    if: github.event_name == 'release' && github.repository == 'gokul-debugger/network-intrusion-detection-system'
+    needs: package
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/intrusion-monitor-workbench/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: intrusion-monitor-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # release/v1

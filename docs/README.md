@@ -9,6 +9,7 @@ features, archived benchmark evidence and research reproduction.
 | Guide | Contents |
 |---|---|
 | [Application guide](dashboard.md) | Connection inputs, explanations, evidence views, log analysis, privacy, local setup and deployment |
+| [Local package](local-package.md) | Wheel installation, launcher options, runtime boundaries and release checks |
 | [Edition comparison](dashboard_editions.md) | Current v2 and original v1 capabilities, same-input comparison and historical screenshots |
 | [Explanation methods](explainability.md) | SHAP background, output scales, feature grouping and trust boundaries |
 | [Explanation verification](explainability_check.md) | Recorded numerical checks and exported figures |

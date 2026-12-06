@@ -95,7 +95,8 @@ python -m streamlit run app/modern_app.py
 
 The included reference bundle supplies models, examples and evidence; startup
 does not train, download datasets or regenerate notebooks. The supported
-installation is from source; a PyPI distribution is not currently available.
+source setup is shown above. The [local package](local-package.md) provides the
+same reference runtime through the `intrusion-monitor` command.
 
 LightGBM requires OpenMP. Linux dependencies are listed in
 [packages.txt](../packages.txt); other platforms are covered by the

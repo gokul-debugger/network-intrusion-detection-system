@@ -13,6 +13,7 @@ a new app release or a more effective detector.
 | Benchmark evidence | Validation-selected models/cutoff, class reports and dependent KDDTest-21 comparison | [NSL-KDD results](evaluation_v3_smoke_study.md) |
 | Web-log inspection | Synthetic or uploaded logs, transparent rules and IP display masking | [Traffic workspace](dashboard.md#traffic-logs) |
 | Original model demo | Separately accessible v1 application and original source branch | [Edition guide](dashboard_editions.md) |
+| Local dashboard package | Installable v2 reference runtime and loopback-only launcher | [Package guide](local-package.md) |
 | Corrected CIC-IDS2017 baseline | Completed offline binary study with temporal/group-aware evaluation | [Research evidence](cicids2017_baseline.md) |
 
 ## Next Product Milestones
@@ -20,13 +21,13 @@ a new app release or a more effective detector.
 | Milestone | Acceptance criteria |
 |---|---|
 | Unified research workspace | Interactive family-support, row/group metric and failure-case views; archived evidence clearly separated from live predictions |
-| Installable local app | A tested wheel and launcher, packaged runtime assets, clean-environment startup and documented data permissions |
 | Release performance profile | Measured startup, memory, batch prediction and explanation costs on declared hardware; bounded public inputs |
 | Deployment verification | Tested preview, correct model/schema labels, privacy checks and a verified URL before release promotion |
 
-**PyPI packaging is planned, not available.** The current supported installation
-uses a GitHub source checkout. The planned package will launch the dashboard on
-the user's machine; public hosting remains a separate service.
+The local package runs the reference dashboard on the user's machine. Its
+wheel contains the existing NSL-KDD runtime and release assets, with fixed
+dependency versions; public hosting remains a separate service. Package releases
+use a gated build, clean-install check and Trusted Publishing workflow.
 
 ## Research Priorities
 
