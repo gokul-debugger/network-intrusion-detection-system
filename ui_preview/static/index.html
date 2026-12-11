@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Network Intrusion Monitor | Local preview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/vendor/lucide.min.js" defer></script>
+    <script src="/assets/plotly.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#connections"
+        ><span class="brand-mark"><i data-lucide="shield-check"></i></span
+        ><span>Network<br />Intrusion Monitor</span></a
+      >
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <a href="#connections" data-view="connections"
+          ><i data-lucide="scan-line"></i><span>Connections</span
+          ><span class="nav-count" id="nav-count">50</span></a
+        >
+        <a href="#evidence" data-view="evidence"
+          ><i data-lucide="chart-no-axes-combined"></i
+          ><span>Model evidence</span></a
+        >
+        <a href="#explanations" data-view="explanations"
+          ><i data-lucide="layers-2"></i><span>Explanations</span></a
+        >
+        <a href="#traffic" data-view="traffic"
+          ><i data-lucide="logs"></i><span>Traffic logs</span></a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="bundle-label">
+          <span class="status-dot"></span>Reference bundle verified
+        </div>
+        <dl>
+          <div>
+            <dt>Dataset</dt>
+            <dd>NSL-KDD</dd>
+          </div>
+          <div>
+            <dt>Runtime</dt>
+            <dd>Python 3.12</dd>
+          </div>
+          <div>
+            <dt>Mode</dt>
+            <dd>Local preview</dd>
+          </div>
+        </dl>
+        <button class="sidebar-info" id="bundle-button">
+          <i data-lucide="info"></i>Bundle details
+        </button>
+        <div class="sidebar-footer">
+          Historical benchmark<br />No live packet capture
+        </div>
+      </div>
+    </aside>
+    <div class="app-shell">
+      <header class="topbar">
+        <button
+          class="icon-button mobile-menu"
+          id="menu-button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          title="Navigation"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="breadcrumb">
+          <span>Workspace</span><i data-lucide="chevron-right"></i
+          ><strong id="breadcrumb-page">Connections</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="reference-label"
+            ><i data-lucide="database"></i>NSL-KDD reference</span
+          ><span class="local-label">LOCAL PREVIEW</span>
+        </div>
+      </header>
+      <main id="workspace" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="page-eyebrow">CONNECTION INTELLIGENCE</div>
+            <h1 id="page-title">Connection analysis</h1>
+            <p id="page-subtitle">
+              LightGBM reference models · 41 connection features
+            </p>
+          </div>
+          <div class="heading-actions">
+            <button class="button secondary" id="policy-button">
+              <i data-lucide="sliders-horizontal"></i>Decision policy</button
+            ><button class="button primary" id="export-button" disabled>
+              <i data-lucide="download"></i><span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="loading" class="loading-state">
+          <span class="spinner"></span>Loading verified reference bundle
+        </div>
+
+        <section id="view-connections" class="view" hidden>
+          <div class="metrics-band" id="connection-metrics"></div>
+          <div class="connections-layout">
+            <div class="connections-main">
+              <section class="profile-section">
+                <div class="section-heading">
+                  <h2>Detection profile</h2>
+                  <span class="subtle">Selected input batch</span>
+                </div>
+                <div
+                  class="profile-chart"
+                  id="score-chart"
+                  aria-label="Distribution of connection attack scores"
+                ></div>
+                <div class="profile-caption">
+                  <span
+                    ><span class="legend-dot green"></span>Normal decision</span
+                  ><span
+                    ><span class="legend-dot coral"></span>Attack decision</span
+                  ><span id="threshold-caption"></span>
+                </div>
+              </section>
+              <section class="connection-list">
+                <div class="list-top">
+                  <h2>
+                    Connections
+                    <span class="total-count" id="list-count">50</span>
+                  </h2>
+                  <div
+                    class="segmented"
+                    role="group"
+                    aria-label="Connection source"
+                  >
+                    <button data-source="reference" aria-pressed="true">
+                      Reference</button
+                    ><button data-source="upload" aria-pressed="false">
+                      <i data-lucide="upload"></i>Upload</button
+                    ><button data-source="manual" aria-pressed="false">
+                      <i data-lucide="square-pen"></i>Manual
+                    </button>
+                  </div>
+                </div>
+                <div id="input-workspace" hidden></div>
+                <div class="table-toolbar">
+                  <label class="search-field"
+                    ><i data-lucide="search"></i
+                    ><input
+                      id="connection-search"
+                      type="search"
+                      placeholder="Search service, flag or category"
+                      aria-label="Search connections" /></label
+                  ><label class="filter-select"
+                    ><i data-lucide="list-filter"></i
+                    ><select
+                      id="decision-filter"
+                      aria-label="Filter detection decision"
+                    >
+                      <option value="all">All decisions</option>
+                      <option value="Attack">Attack</option>
+                      <option value="Normal">Normal</option>
+                      <option value="disagreement">Model disagreement</option>
+                    </select></label
+                  >
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table connection-table">
+                    <thead>
+                      <tr>
+                        <th>Connection</th>
+                        <th>Protocol / service</th>
+                        <th>
+                          <button
+                            id="sort-score"
+                            aria-label="Sort by attack score"
+                          >
+                            Attack score<i data-lucide="arrow-down-up"></i>
+                          </button>
+                        </th>
+                        <th>Decision</th>
+                        <th>Category</th>
+                      </tr>
+                    </thead>
+                    <tbody id="connection-rows"></tbody>
+                  </table>
+                </div>
+                <div class="table-footer">
+                  <span id="pagination-label"></span>
+                  <div class="pagination">
+                    <button
+                      class="icon-button"
+                      id="previous-page"
+                      aria-label="Previous page"
+                      title="Previous page"
+                    >
+                      <i data-lucide="chevron-left"></i></button
+                    ><span id="page-number"></span
+                    ><button
+                      class="icon-button"
+                      id="next-page"
+                      aria-label="Next page"
+                      title="Next page"
+                    >
+                      <i data-lucide="chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="dataset-footnote" id="sample-note">
+                  Category-balanced demonstration sample, not a measure of
+                  traffic prevalence.
+                </p>
+              </section>
+            </div>
+            <aside
+              class="detail-pane"
+              id="connection-detail"
+              aria-label="Selected connection"
+            ></aside>
+          </div>
+        </section>
+
+        <section id="view-evidence" class="view" hidden>
+          <div class="view-toolbar">
+            <div
+              class="segmented"
+              id="benchmark-switch"
+              role="group"
+              aria-label="Benchmark"
+            >
+              <button data-benchmark="historical_test" aria-pressed="true">
+                KDDTest+</button
+              ><button data-benchmark="harder_test" aria-pressed="false">
+                KDDTest-21
+              </button>
+            </div>
+            <span class="subtle" id="benchmark-context"></span>
+          </div>
+          <div id="benchmark-warning" class="inline-warning" hidden>
+            <i data-lucide="triangle-alert"></i>KDDTest-21 is a dependent subset
+            of KDDTest+, not independent external validation.
+          </div>
+          <div class="metrics-band" id="evidence-metrics"></div>
+          <div class="two-column">
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>Classification matrix</h2>
+                <div
+                  class="segmented compact"
+                  id="matrix-task"
+                  role="group"
+                  aria-label="Classification task"
+                >
+                  <button data-task="binary" aria-pressed="true">Binary</button
+                  ><button data-task="multiclass" aria-pressed="false">
+                    Category
+                  </button>
+                </div>
+              </div>
+              <label class="check-label"
+                ><input id="normalize-matrix" type="checkbox" />Normalize by
+                actual class</label
+              >
+              <div id="matrix-chart" class="large-chart"></div>
+            </section>
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>Class performance</h2>
+                <span class="subtle">Frozen decision policy</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1</th>
+                      <th>Support</th>
+                    </tr>
+                  </thead>
+                  <tbody id="class-report"></tbody>
+                </table>
+              </div>
+              <div class="method-note">
+                <i data-lucide="info"></i>
+                <p>
+                  Overall scores can obscure weak detection of rare attack
+                  categories. These retrospective benchmarks do not establish
+                  performance on current production traffic.
+                </p>
+              </div>
+            </section>
+          </div>
+          <section class="analysis-section full-section">
+            <div class="section-heading">
+              <h2>Validation tradeoffs</h2>
+              <span class="subtle" id="frozen-threshold"></span>
+            </div>
+            <div id="tradeoff-chart" class="wide-chart"></div>
+            <p class="dataset-footnote">
+              Training-validation display subsample. Session threshold changes
+              do not alter these recorded benchmark metrics.
+            </p>
+          </section>
+        </section>
+
+        <section id="view-explanations" class="view" hidden>
+          <div class="view-toolbar">
+            <div
+              class="segmented"
+              id="explanation-task"
+              role="group"
+              aria-label="Explanation task"
+            >
+              <button data-task="binary" aria-pressed="true">
+                Binary detection</button
+              ><button data-task="multiclass" aria-pressed="false">
+                Attack category
+              </button>
+            </div>
+            <label class="label-select"
+              >Explained class<select
+                id="explanation-class"
+                aria-label="Explained class"
+              >
+                <option value="1">Attack</option>
+              </select></label
+            >
+          </div>
+          <div class="two-column">
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>Global feature importance</h2>
+                <span class="subtle">Mean absolute SHAP</span>
+              </div>
+              <div id="importance-chart" class="tall-chart"></div>
+              <p class="dataset-footnote">
+                32 sampled historical test connections · 64 training background
+                rows. Signed encoded contributions are grouped before absolute
+                averaging. Not causal attribution.
+              </p>
+            </section>
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>Local explanation</h2>
+                <span class="subtle">One connection</span>
+              </div>
+              <div class="local-explanation-controls">
+                <label class="stacked-label"
+                  >Connection<select id="explanation-row"></select></label
+                ><button id="compute-explanation" class="button primary">
+                  <i data-lucide="sparkles"></i>Compute SHAP
+                </button>
+              </div>
+              <div id="explanation-result" class="explanation-result">
+                <div class="empty-state">
+                  <i data-lucide="chart-bar-horizontal"></i>
+                  <h3>No local explanation computed</h3>
+                  <p>Global evidence is available on the left.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-traffic" class="view" hidden>
+          <div class="view-toolbar">
+            <div
+              class="segmented"
+              id="log-source"
+              role="group"
+              aria-label="Log source"
+            >
+              <button data-logsource="synthetic" aria-pressed="true">
+                Synthetic traffic</button
+              ><button data-logsource="upload" aria-pressed="false">
+                <i data-lucide="upload"></i>Upload log
+              </button>
+            </div>
+            <div class="toolbar-actions">
+              <label class="check-label"
+                ><input id="mask-addresses" type="checkbox" checked />Mask
+                addresses</label
+              ><button id="refresh-logs" class="button secondary">
+                <i data-lucide="refresh-cw"></i>Refresh sample
+              </button>
+            </div>
+          </div>
+          <div id="log-upload" class="upload-zone" hidden>
+            <i data-lucide="file-up"></i>
+            <div>
+              <strong>Apache / Nginx access log</strong
+              ><span
+                >Common or combined format · 5,000 lines · 2 MiB maximum</span
+              >
+            </div>
+            <label class="button secondary"
+              >Choose file<input
+                id="log-file"
+                type="file"
+                accept=".log,.txt"
+                class="visually-hidden"
+            /></label>
+          </div>
+          <div class="metrics-band" id="traffic-metrics"></div>
+          <div class="traffic-charts">
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>Request volume</h2>
+                <span class="subtle">Requests / minute · UTC</span>
+              </div>
+              <div id="volume-chart" class="wide-chart"></div>
+            </section>
+            <section class="analysis-section">
+              <div class="section-heading">
+                <h2>HTTP responses</h2>
+                <span class="subtle">Status code</span>
+              </div>
+              <div id="status-chart" class="wide-chart"></div>
+            </section>
+          </div>
+          <section class="analysis-section full-section">
+            <div class="section-heading">
+              <h2>
+                Request activity
+                <span class="total-count" id="log-count"></span>
+              </h2>
+              <span class="subtle" id="log-audit"></span>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-field"
+                ><i data-lucide="search"></i
+                ><input
+                  id="log-search"
+                  type="search"
+                  placeholder="Search path, address or method"
+                  aria-label="Search requests" /></label
+              ><label class="filter-select"
+                ><i data-lucide="list-filter"></i
+                ><select id="log-filter" aria-label="Filter requests">
+                  <option value="all">All requests</option>
+                  <option value="high">High rule score</option>
+                  <option value="error">HTTP errors</option>
+                </select></label
+              >
+            </div>
+            <div class="table-scroll log-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time (UTC)</th>
+                    <th>Client address</th>
+                    <th>Method</th>
+                    <th>Path</th>
+                    <th>Status</th>
+                    <th>Rule score</th>
+                  </tr>
+                </thead>
+                <tbody id="log-rows"></tbody>
+              </table>
+            </div>
+            <p class="dataset-footnote">
+              Transparent request rules, independent of the connection models.
+              Rule scores are not attack probabilities; no traffic is blocked.
+            </p>
+          </section>
+        </section>
+
+        <footer class="workspace-footer">
+          <span
+            ><i data-lucide="shield-check"></i>Reference research
+            workspace</span
+          ><span>Local inference · No training at startup</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="policy-dialog">
+      <form id="policy-form">
+        <div class="dialog-heading">
+          <div>
+            <div class="eyebrow">CONNECTION MODEL</div>
+            <h2>Decision policy</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button close-dialog"
+            aria-label="Close policy"
+            title="Close"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <p class="dialog-copy">
+          Session-only binary decision threshold. Recorded benchmark metrics and
+          model files remain fixed.
+        </p>
+        <label class="stacked-label"
+          >Attack threshold<input
+            id="threshold-number"
+            type="number"
+            min="0"
+            max="1"
+            step="any"
+            required /></label
+        ><input
+          id="threshold-range"
+          type="range"
+          min="0"
+          max="1"
+          step="0.001"
+          aria-label="Attack threshold slider"
+        />
+        <div class="range-labels">
+          <span>0 · More attack decisions</span
+          ><span>1 · Fewer attack decisions</span>
+        </div>
+        <div class="reference-policy">
+          Frozen reference <strong id="reference-policy-value"></strong>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button secondary" id="reset-policy">
+            <i data-lucide="rotate-ccw"></i>Reset reference</button
+          ><button type="submit" class="button primary">
+            <i data-lucide="check"></i>Apply to session
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="bundle-dialog">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow">PROVENANCE</div>
+          <h2>Reference bundle</h2>
+        </div>
+        <button
+          class="icon-button close-dialog"
+          aria-label="Close bundle details"
+          title="Close"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="bundle-details"></div>
+    </dialog>
+  </body>
+</html>
