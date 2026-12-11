@@ -1,0 +1,42 @@
+name: Local UI preview tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview-api:
+    name: Preview API and JavaScript checks
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            ui_preview/requirements.txt
+            ui_preview/requirements-test.txt
+            app/requirements.txt
+      - name: Install native runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libgomp1
+      - name: Install preview test dependencies
+        run: python -m pip install -r ui_preview/requirements-test.txt
+      - name: Check preview API without fitting
+        run: python -B -m pytest ui_preview/tests -p no:cacheprovider -W error::FutureWarning
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/intrusion-preview-matplotlib
+      - name: Check browser JavaScript syntax
+        run: node --check ui_preview/static/app.js
