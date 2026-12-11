@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.intrusion_monitor_workbench import cli
+from src.network_intrusion_monitor import cli
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,9 +47,16 @@ def test_metadata_pins_match_the_existing_application():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     assert set(project["dependencies"]) == set((ROOT / "app/requirements.txt").read_text().splitlines())
     assert project["requires-python"] == ">=3.12,<3.13"
-    assert project["name"] == "intrusion-monitor-workbench"
-    assert project["scripts"]["intrusion-monitor"] == "intrusion_monitor_workbench.cli:main"
+    assert project["name"] == "network-intrusion-monitor"
+    assert project["scripts"] == {"network-intrusion-monitor": "network_intrusion_monitor.cli:main"}
     assert not any("pyarrow" in item or "jupyter" in item for item in project["dependencies"])
+
+
+def test_package_namespace_does_not_shadow_the_legacy_distribution():
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    assert cli.PACKAGE == "network_intrusion_monitor"
+    assert config["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/network_intrusion_monitor"]
+    assert config["tool"]["hatch"]["version"]["path"] == "src/network_intrusion_monitor/__init__.py"
 
 
 @pytest.mark.parametrize("value", ["0", "65536", "-1", "abc", "1.5"])
@@ -72,7 +79,7 @@ def test_help_and_version_do_not_require_resources(monkeypatch, capsys, flag):
         cli.main([flag])
     assert error.value.code == 0
     if flag == "--version":
-        assert "Intrusion Monitor" in capsys.readouterr().out
+        assert "Network Intrusion Monitor" in capsys.readouterr().out
 
 
 def test_checks_do_not_spawn_a_dashboard(resources, monkeypatch, capsys):

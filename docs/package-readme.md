@@ -1,4 +1,4 @@
-# Intrusion Monitor
+# Network Intrusion Monitor
 
 A local Streamlit dashboard for explainable NSL-KDD connection scoring,
 benchmark evidence and bounded Apache/Nginx log inspection.
@@ -16,14 +16,14 @@ frozen model bundle uses that runtime and exact recorded numerical dependencies.
 In an activated, isolated environment:
 
 ```bash
-python -m pip install intrusion-monitor-workbench==0.1.0a1
-intrusion-monitor --check
-intrusion-monitor
+python -m pip install network-intrusion-monitor==0.1.0a2
+network-intrusion-monitor --check
+network-intrusion-monitor
 ```
 
 The launcher binds to `127.0.0.1`, opens the local dashboard and stops with
 Ctrl+C. Choose `--port 8520` if the default port 8501 is occupied, or use
-`--headless` to open the displayed URL manually. `python -m intrusion_monitor_workbench`
+`--headless` to open the displayed URL manually. `python -m network_intrusion_monitor`
 provides the same interface.
 
 LightGBM needs an OpenMP runtime. See its
@@ -64,3 +64,13 @@ from [NSL-KDD](https://www.unb.ca/cic/datasets/nsl.html), described by Tavallaee
 Bagheri, Lu and Ghorbani, *A detailed analysis of the KDD CUP 99 data set*, IEEE
 CISDA 2009, DOI: [10.1109/CISDA.2009.5356528](https://doi.org/10.1109/CISDA.2009.5356528).
 The installed package includes a data/model attribution notice.
+
+## Earlier Package Compatibility
+
+The earlier [`intrusion-monitor-workbench` package](https://pypi.org/project/intrusion-monitor-workbench/)
+remains available at version `0.1.0a1` and retains its `intrusion-monitor` command.
+The new distribution uses a separate `network_intrusion_monitor` namespace and
+`network-intrusion-monitor` command, so both can be installed together without
+overwriting each other's files. Installing the new name does not automatically
+upgrade or remove the earlier package. Both use the same frozen reference models;
+the rename does not change predictions or the hosted dashboards.

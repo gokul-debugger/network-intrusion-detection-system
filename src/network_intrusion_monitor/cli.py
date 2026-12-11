@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from . import __version__
 
 
-PACKAGE = "intrusion_monitor_workbench"
+PACKAGE = "network_intrusion_monitor"
 ENTRYPOINT = "app/modern_app.py"
 CONFIG = ".streamlit/config.toml"
 
@@ -123,7 +123,7 @@ def run_dashboard(command, workdir):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version=f"Intrusion Monitor {__version__}")
+    parser.add_argument("--version", action="version", version=f"Network Intrusion Monitor {__version__}")
     parser.add_argument("--port", type=port_number, default=8501, help="Local port (default: 8501)")
     parser.add_argument("--headless", action="store_true", help="Do not open a browser automatically")
     parser.add_argument("--check", action="store_true", help="Verify installed resources and dependency versions, then exit")
@@ -135,7 +135,7 @@ def main(argv=None):
             app_root = stack.enter_context(resources.as_file(package.joinpath("_app")))
             verify_runtime(app_root, manifest)
             if args.check:
-                print(f"Intrusion Monitor {__version__}: {len(manifest['files_sha256'])} resources verified; NSL-KDD reference; Python 3.12")
+                print(f"Network Intrusion Monitor {__version__}: {len(manifest['files_sha256'])} resources verified; NSL-KDD reference; Python 3.12")
                 return 0
             try:
                 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
@@ -145,10 +145,10 @@ def main(argv=None):
             workdir = Path(stack.enter_context(TemporaryDirectory(prefix="intrusion-monitor-")))
             (workdir / ".streamlit").mkdir()
             shutil.copyfile(app_root / CONFIG, workdir / CONFIG)
-            print(f"Opening Intrusion Monitor at http://127.0.0.1:{args.port}/ (Ctrl+C to stop)", flush=True)
+            print(f"Opening Network Intrusion Monitor at http://127.0.0.1:{args.port}/ (Ctrl+C to stop)", flush=True)
             return run_dashboard(dashboard_command(app_root, args.port, args.headless), workdir)
     except (PackageError, OSError, json.JSONDecodeError) as error:
-        print(f"intrusion-monitor: {error}", file=sys.stderr)
+        print(f"network-intrusion-monitor: {error}", file=sys.stderr)
         return 1
 
 

@@ -1,6 +1,6 @@
 # Product Roadmap
 
-Intrusion Monitor combines an interactive benchmark application with separately
+Network Intrusion Monitor combines an interactive benchmark application with separately
 versioned intrusion-detection research. A new experiment is not automatically
 a new app release or a more effective detector.
 

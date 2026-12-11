@@ -1,6 +1,6 @@
 # Documentation
 
-Intrusion Monitor provides an interactive NSL-KDD application and separate,
+Network Intrusion Monitor provides an interactive NSL-KDD application and separate,
 reproducible intrusion-detection studies. This guide distinguishes application
 features, archived benchmark evidence and research reproduction.
 
