@@ -72,7 +72,7 @@ class CustomBuildHook(BuildHookInterface):
             return
         if self.target_name != "wheel":
             raise ValueError("Only wheel and sdist builds are supported")
-        included.update({str(path): f"intrusion_monitor_workbench/_app/{name}" for name, path in sources.items()})
+        included.update({str(path): f"network_intrusion_monitor/_app/{name}" for name, path in sources.items()})
         self._temporary = TemporaryDirectory(prefix="intrusion-monitor-build-")
         path = Path(self._temporary.name) / "runtime-manifest.json"
         path.write_text(json.dumps({
@@ -80,7 +80,7 @@ class CustomBuildHook(BuildHookInterface):
             "runtime_packages": dict(sorted(packages.items())),
             "files_sha256": {name: digest(source) for name, source in sorted(sources.items())},
         }, indent=2) + "\n")
-        included[str(path)] = "intrusion_monitor_workbench/runtime-manifest.json"
+        included[str(path)] = "network_intrusion_monitor/runtime-manifest.json"
 
     def finalize(self, version, build_data, artifact_path):
         temporary = getattr(self, "_temporary", None)

@@ -3,7 +3,7 @@
 [Open Intrusion Detector v2](https://network-intrusion-monitor.streamlit.app/) |
 [Documentation index](README.md)
 
-Intrusion Monitor's current app combines NSL-KDD connection scoring, SHAP
+Network Intrusion Monitor's current app combines NSL-KDD connection scoring, SHAP
 explanations, benchmark evidence and independent web-log inspection. Its
 LightGBM pipelines and decision policy come from evaluation protocol v3.
 The corrected CIC-IDS2017 study has its own [research workflow](cicids2017_baseline.md);
@@ -96,7 +96,8 @@ python -m streamlit run app/modern_app.py
 The included reference bundle supplies models, examples and evidence; startup
 does not train, download datasets or regenerate notebooks. The supported
 source setup is shown above. The [local package](local-package.md) provides the
-same reference runtime through the `intrusion-monitor` command.
+same reference runtime through the `network-intrusion-monitor` command. The
+earlier package and its `intrusion-monitor` command remain available separately.
 
 LightGBM requires OpenMP. Linux dependencies are listed in
 [packages.txt](../packages.txt); other platforms are covered by the

@@ -1,6 +1,6 @@
-# Intrusion Monitor Data and Model Attribution
+# Network Intrusion Monitor Data and Model Attribution
 
-Intrusion Monitor's local dashboard includes the existing NSL-KDD reference
+Network Intrusion Monitor's local dashboard includes the existing NSL-KDD reference
 models, a small demonstration sample, a sampled explanation background and
 aggregate benchmark evidence. It does not include complete training captures,
 the original v1 bundle, CIC-IDS2017 assets or research experiment directories.

@@ -24,6 +24,7 @@ class BuildInputs(unittest.TestCase):
         self.assertEqual(len(files), 25)
         self.assertTrue(all(not any(word in name for word in ("legacy", "cicids", "notebooks", "Dataset/", "runs/")) for name in files))
         self.assertNotIn("src/intrusion_monitor_workbench/cli.py", files)
+        self.assertNotIn("src/network_intrusion_monitor/cli.py", files)
 
     def copy_inputs(self, target):
         for name, source in self.hook.resource_files(ROOT).items():

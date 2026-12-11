@@ -1,6 +1,6 @@
-# Intrusion Monitor
+# Network Intrusion Monitor
 
-A network-traffic analysis workbench for explainable connection scoring,
+A network-traffic analysis dashboard for explainable connection scoring,
 web-access-log inspection and reproducible intrusion-detection evaluation.
 Explore model decisions, inspect their evidence and see where detection fails.
 
@@ -8,6 +8,7 @@ Explore model decisions, inspect their evidence and see where detection fails.
   <a href="https://network-intrusion-monitor.streamlit.app/"><img src="https://img.shields.io/badge/Open_App-Intrusion_Detector_v2-167D8D?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the Intrusion Detector v2 dashboard"></a>
   <a href="docs/README.md"><img src="https://img.shields.io/badge/Read-Documentation-2457A7?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Read the documentation"></a>
   <a href="#run-locally"><img src="https://img.shields.io/badge/Run-Locally-455A64?style=for-the-badge&logo=python&logoColor=white" alt="Install and run the dashboard locally"></a>
+  <a href="https://pypi.org/project/network-intrusion-monitor/"><img src="https://img.shields.io/badge/PyPI-network--intrusion--monitor-3775A9?style=for-the-badge&logo=pypi&logoColor=white" alt="Install Network Intrusion Monitor from PyPI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-8B6508?style=for-the-badge" alt="Read the MIT software license"></a>
 </p>
 
@@ -49,9 +50,15 @@ listed in [packages.txt](packages.txt). See the
 [LightGBM installation guide](https://lightgbm.readthedocs.io/en/stable/Installation-Guide.html)
 for platform-specific setup.
 
-The local dashboard is also packaged as `intrusion-monitor-workbench`, with an
-`intrusion-monitor` launcher. The [package guide](docs/local-package.md) covers
-wheel installation, runtime requirements and launch options.
+Alternatively, install the packaged dashboard in an isolated Python 3.12 environment:
+
+```bash
+python -m pip install network-intrusion-monitor==0.1.0a2
+network-intrusion-monitor
+```
+
+The [package guide](docs/local-package.md) covers runtime requirements, launch
+options and compatibility with the earlier `intrusion-monitor-workbench` package.
 [Application setup, input formats and deployment](docs/dashboard.md).
 
 ## Benchmark Evidence

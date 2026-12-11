@@ -46,7 +46,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/intrusion-wheel"
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install dist/*.whl
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip check
-          "$RUNNER_TEMP/intrusion-wheel/bin/intrusion-monitor" --check
+          "$RUNNER_TEMP/intrusion-wheel/bin/network-intrusion-monitor" --check
       - name: Check dashboard without fitting
         working-directory: ${{ runner.temp }}
         run: >-
@@ -57,12 +57,20 @@ jobs:
         run: |
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install 'pytest>=8.3,<9'
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -m pytest tests/test_package_launcher.py -p no:cacheprovider
+      - name: Verify compatibility with the original package
+        working-directory: ${{ runner.temp }}
+        run: |
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install 'intrusion-monitor-workbench==0.1.0a1'
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip check
+          "$RUNNER_TEMP/intrusion-wheel/bin/intrusion-monitor" --check
+          "$RUNNER_TEMP/intrusion-wheel/bin/network-intrusion-monitor" --check
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -P "$GITHUB_WORKSPACE/scripts/check_installed_package.py" --check-legacy --report "$RUNNER_TEMP/installed-compatibility.json"
       - name: Verify release tag
         if: github.event_name == 'release'
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          "$RUNNER_TEMP/intrusion-wheel/bin/python" -c 'import os; from importlib.metadata import version; expected = "v" + version("intrusion-monitor-workbench"); actual = os.environ["RELEASE_TAG"]; assert actual == expected, f"Release tag {actual} does not match {expected}"'
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -c 'import os; from importlib.metadata import version; expected = "v" + version("network-intrusion-monitor"); actual = os.environ["RELEASE_TAG"]; assert actual == expected, f"Release tag {actual} does not match {expected}"'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: intrusion-monitor-distributions
@@ -77,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/intrusion-monitor-workbench/
+      url: https://pypi.org/project/network-intrusion-monitor/
     permissions:
       id-token: write
     steps:

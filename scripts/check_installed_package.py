@@ -2,11 +2,12 @@
 
 import argparse
 import hashlib
-from importlib import resources, util
+from importlib import metadata, resources, util
 import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 from tempfile import TemporaryDirectory
 
 
@@ -16,18 +17,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="New JSON evidence file outside the checkout")
     parser.add_argument("--reference-predictions", type=Path, help="Optional same-input source prediction CSV")
+    parser.add_argument("--check-legacy", action="store_true", help="Also verify coexistence with intrusion-monitor-workbench 0.1.0a1")
     args = parser.parse_args()
     checkout = Path(__file__).resolve().parents[1]
     if Path.cwd().is_relative_to(checkout) or util.find_spec("src") is not None:
         raise RuntimeError("Run with the installed environment, outside the checkout, without PYTHONPATH")
-    import intrusion_monitor_workbench
-    if Path(intrusion_monitor_workbench.__file__).resolve().is_relative_to(checkout):
+    import network_intrusion_monitor
+    if Path(network_intrusion_monitor.__file__).resolve().is_relative_to(checkout):
         raise RuntimeError("The source checkout was imported instead of the installed wheel")
+    compatibility = check_legacy_installation() if args.check_legacy else None
     with TemporaryDirectory(prefix="intrusion-package-check-") as temp:
         os.environ["MPLBACKEND"] = "Agg"
         os.environ["MPLCONFIGDIR"] = str(Path(temp) / "matplotlib")
         os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
         result = exercise(args.reference_predictions)
+    if compatibility:
+        result["legacy_compatibility"] = compatibility
     if args.report:
         destination = args.report.resolve()
         if destination.is_relative_to(checkout):
@@ -36,6 +41,18 @@ def main():
             json.dump(result, stream, indent=2, allow_nan=False)
             stream.write("\n")
     print(json.dumps(result, indent=2))
+
+
+def check_legacy_installation():
+    current = metadata.distribution("network-intrusion-monitor")
+    legacy = metadata.distribution("intrusion-monitor-workbench")
+    assert legacy.version == "0.1.0a1"
+    current_files = {Path(current.locate_file(name)).resolve() for name in current.files}
+    legacy_files = {Path(legacy.locate_file(name)).resolve() for name in legacy.files}
+    assert not current_files & legacy_files, "Distributions must not own the same files or launchers"
+    for namespace in ("network_intrusion_monitor", "intrusion_monitor_workbench"):
+        subprocess.run([sys.executable, "-P", "-m", namespace, "--check"], check=True, capture_output=True, text=True)
+    return {"legacy_version": legacy.version, "overlapping_installed_files": 0, "both_module_launchers_pass": True}
 
 
 def exercise(reference_predictions):
@@ -49,7 +66,7 @@ def exercise(reference_predictions):
     from sklearn.preprocessing import OneHotEncoder, StandardScaler
     from lightgbm import LGBMClassifier, LGBMModel
     from streamlit.testing.v1 import AppTest
-    from intrusion_monitor_workbench.cli import verify_runtime
+    from network_intrusion_monitor.cli import verify_runtime
 
     fitting_attempts = []
     def forbidden(*args, **kwargs):
@@ -60,7 +77,7 @@ def exercise(reference_predictions):
                       StandardScaler, LGBMClassifier, LGBMModel):
         estimator.fit = forbidden
 
-    package = resources.files("intrusion_monitor_workbench")
+    package = resources.files("network_intrusion_monitor")
     manifest = json.loads(package.joinpath("runtime-manifest.json").read_text())
     with resources.as_file(package.joinpath("_app")) as app_root:
         verify_runtime(app_root, manifest)

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "intrusion-monitor-workbench"
+name = "network-intrusion-monitor"
 dynamic = ["version"]
 description = "A local dashboard for explainable NSL-KDD connection scoring and web-log inspection"
 readme = "docs/package-readme.md"
@@ -36,7 +36,7 @@ dependencies = [
 ]
 
 [project.scripts]
-intrusion-monitor = "intrusion_monitor_workbench.cli:main"
+network-intrusion-monitor = "network_intrusion_monitor.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/gokul-debugger/network-intrusion-detection-system"
@@ -45,21 +45,21 @@ Issues = "https://github.com/gokul-debugger/network-intrusion-detection-system/i
 Source = "https://github.com/gokul-debugger/network-intrusion-detection-system"
 
 [tool.hatch.version]
-path = "src/intrusion_monitor_workbench/__init__.py"
+path = "src/network_intrusion_monitor/__init__.py"
 
 [tool.hatch.build.hooks.custom]
 path = "hatch_build.py"
 
 [tool.hatch.build.targets.wheel]
 core-metadata-version = "2.4"
-packages = ["src/intrusion_monitor_workbench"]
+packages = ["src/network_intrusion_monitor"]
 
 [tool.hatch.build.targets.sdist]
 core-metadata-version = "2.4"
 include = [
   "pyproject.toml",
   "hatch_build.py",
-  "src/intrusion_monitor_workbench",
+  "src/network_intrusion_monitor",
   "app/requirements.txt",
   "docs/package-readme.md",
   "docs/local-package.md",
