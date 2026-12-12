@@ -1610,7 +1610,7 @@ function wireEvents() {
       ["Input features", state.meta.features.length],
       ["SHAP background", `${state.meta.background_rows} training rows`],
       ["Reference threshold", state.meta.threshold.toFixed(6)],
-      ["Deployment", "Local preview only"],
+      ["Deployment", "Local dashboard only"],
     ]) {
       const row = node("div", "bundle-detail-row");
       row.append(node("span", "", label), node("strong", "", value));

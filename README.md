@@ -53,9 +53,12 @@ for platform-specific setup.
 Alternatively, install the packaged dashboard in an isolated Python 3.12 environment:
 
 ```bash
-python -m pip install network-intrusion-monitor==0.1.0a2
+python -m pip install network-intrusion-monitor==0.1.0a3
 network-intrusion-monitor
 ```
+
+The package opens the dedicated local browser UI. Use
+`network-intrusion-monitor --ui streamlit` for the earlier Streamlit interface.
 
 The [package guide](docs/local-package.md) covers runtime requirements, launch
 options and compatibility with the earlier `intrusion-monitor-workbench` package.

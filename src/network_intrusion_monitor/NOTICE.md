@@ -15,3 +15,8 @@ The MIT licence applies to this project's software; it does not relicense source
 datasets or third-party dependencies. Models are trusted release artifacts with
 recorded provenance, not suitable for arbitrary public model uploads. Benchmark
 scores do not establish detection on modern production traffic.
+
+The browser UI bundles Lucide 1.90.0. Its upstream licence is included at
+`_app/ui_preview/static/vendor/LICENSE`; the corresponding source archive is
+recorded in the adjacent README. Chart scripts are served by the installed
+Plotly dependency.

@@ -33,6 +33,8 @@ dependencies = [
   "lightgbm==4.7.0",
   "shap==0.54.1",
   "matplotlib==3.10.9",
+  "starlette==1.2.1",
+  "uvicorn==0.49.0",
 ]
 
 [project.scripts]
@@ -61,10 +63,13 @@ include = [
   "hatch_build.py",
   "src/network_intrusion_monitor",
   "app/requirements.txt",
+  "requirements-ui.txt",
   "docs/package-readme.md",
   "docs/local-package.md",
   "scripts/check_installed_package.py",
+  "scripts/check_installed_ui.py",
   "tests/test_package_build.py",
   "tests/test_package_launcher.py",
+  "tests/test_package_web.py",
   "LICENSE",
 ]
