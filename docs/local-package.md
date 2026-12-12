@@ -93,7 +93,7 @@ both releases to coexist without shared package-owned files.
 To install a published version of the renamed package in a Python 3.12 environment:
 
 ```bash
-python -m pip install network-intrusion-monitor==0.1.0a2
+python -m pip install network-intrusion-monitor==0.1.0a3
 network-intrusion-monitor --check
 network-intrusion-monitor
 ```
