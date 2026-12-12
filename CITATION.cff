@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+type: software
+message: "If you use Network Intrusion Monitor, cite the software version used and acknowledge the underlying datasets separately."
+title: "Network Intrusion Monitor: Explainable Intrusion Detection and Benchmark Evaluation"
+abstract: >-
+  Software for NSL-KDD connection scoring, binary and attack-category benchmark
+  evaluation, SHAP explanations, and independent rule-based web-log inspection.
+  The repository also provides a separate corrected CIC-IDS2017 evaluation
+  workflow. Historical benchmark results do not establish effectiveness on
+  modern production traffic. The local dashboard does not capture packets or
+  automatically block network connections.
+authors:
+  - given-names: Gokul
+    family-names: Krishna
+    orcid: "https://orcid.org/0009-0007-5525-8059"
+version: "0.1.0a3"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/gokul-debugger/network-intrusion-detection-system"
+url: "https://pypi.org/project/network-intrusion-monitor/"
+keywords:
+  - intrusion detection
+  - network security
+  - NSL-KDD
+  - benchmark evaluation
+  - explainable machine learning
+  - SHAP
+references:
+  - type: data
+    title: "ISCX NSL-KDD dataset 2009"
+    authors:
+      - name: "Canadian Institute for Cybersecurity, University of New Brunswick"
+    url: "https://www.unb.ca/cic/datasets/nsl.html"

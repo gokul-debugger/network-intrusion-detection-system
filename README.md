@@ -150,6 +150,13 @@ labels. The original source is available on
 - [Development and tests](CONTRIBUTING.md)
 - [Roadmap](docs/upgrade_roadmap.md)
 
+## Citation
+
+If you use Network Intrusion Monitor in research or a published workflow, cite
+the software version used with the metadata in [CITATION.cff](CITATION.cff).
+Dataset and original-method citations remain separate from the software citation;
+retain the NSL-KDD and corrected CIC-IDS2017 attributions for the workflows used.
+
 ## License and Attribution
 
 The software is [MIT licensed](LICENSE). Dataset terms are separate from the
