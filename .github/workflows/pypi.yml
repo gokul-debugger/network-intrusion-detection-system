@@ -53,10 +53,16 @@ jobs:
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -P
           "$GITHUB_WORKSPACE/scripts/check_installed_package.py"
           --report "$RUNNER_TEMP/installed-package.json"
+      - name: Check installed browser UI and shutdown
+        working-directory: ${{ runner.temp }}
+        run: >-
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -P
+          "$GITHUB_WORKSPACE/scripts/check_installed_ui.py"
+          --report "$RUNNER_TEMP/installed-browser-ui.json"
       - name: Test launcher contracts
         run: |
           "$RUNNER_TEMP/intrusion-wheel/bin/python" -m pip install 'pytest>=8.3,<9'
-          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -m pytest tests/test_package_launcher.py -p no:cacheprovider
+          "$RUNNER_TEMP/intrusion-wheel/bin/python" -B -m pytest tests/test_package_launcher.py tests/test_package_web.py -p no:cacheprovider
       - name: Verify compatibility with the original package
         working-directory: ${{ runner.temp }}
         run: |

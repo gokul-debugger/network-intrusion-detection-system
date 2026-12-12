@@ -29,13 +29,14 @@ def resources(tmp_path, monkeypatch):
         cli.CONFIG: b"[server]\nenableCORS = true\n",
         "dashboard_assets/reference_v1/manifest.json": b"{}\n",
     }
+    contents.update({name: b"synthetic UI resource\n" for name in cli.UI_RESOURCES})
     hashes = {}
     for name, content in contents.items():
         target = app / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         hashes[name] = hashlib.sha256(content).hexdigest()
-    manifest = {"schema_version": 1, "dataset": "NSL-KDD reference", "python": "3.12",
+    manifest = {"schema_version": 2, "dataset": "NSL-KDD reference", "python": "3.12",
                 "runtime_packages": {"example-runtime": "1.0"}, "files_sha256": hashes}
     (package / "runtime-manifest.json").write_text(json.dumps(manifest))
     monkeypatch.setattr(cli.resources, "files", lambda name: package)
@@ -45,7 +46,9 @@ def resources(tmp_path, monkeypatch):
 
 def test_metadata_pins_match_the_existing_application():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    assert set(project["dependencies"]) == set((ROOT / "app/requirements.txt").read_text().splitlines())
+    expected = set((ROOT / "app/requirements.txt").read_text().splitlines())
+    expected.update((ROOT / "requirements-ui.txt").read_text().splitlines())
+    assert set(project["dependencies"]) == expected
     assert project["requires-python"] == ">=3.12,<3.13"
     assert project["name"] == "network-intrusion-monitor"
     assert project["scripts"] == {"network-intrusion-monitor": "network_intrusion_monitor.cli:main"}
@@ -85,7 +88,7 @@ def test_help_and_version_do_not_require_resources(monkeypatch, capsys, flag):
 def test_checks_do_not_spawn_a_dashboard(resources, monkeypatch, capsys):
     monkeypatch.setattr(cli, "run_dashboard", lambda *args: pytest.fail("Unexpected dashboard launch"))
     assert cli.main(["--check"]) == 0
-    assert "3 resources verified" in capsys.readouterr().out
+    assert f"{len(resources[1]['files_sha256'])} resources verified" in capsys.readouterr().out
 
 
 def test_corrupt_resource_is_rejected_before_launch(resources, monkeypatch, capsys):
@@ -144,7 +147,7 @@ def test_missing_dependency_fails(resources, monkeypatch):
 
 
 def test_command_is_loopback_bounded_and_does_not_enable_training(tmp_path):
-    command = cli.dashboard_command(tmp_path, 8520, True)
+    command = cli.dashboard_command(tmp_path, 8520, True, "streamlit")
     assert command[:5] == [sys.executable, "-P", "-m", "streamlit", "run"]
     assert command[5] == str(tmp_path / cli.ENTRYPOINT)
     for value in ("--server.address=127.0.0.1", "--server.port=8520", "--server.headless=true",
@@ -153,14 +156,40 @@ def test_command_is_loopback_bounded_and_does_not_enable_training(tmp_path):
     assert "--execute" not in command and not any("train" in value for value in command)
 
 
+@pytest.mark.parametrize("headless", [True, False])
+def test_default_command_runs_packaged_browser_child(tmp_path, headless):
+    command = cli.dashboard_command(tmp_path, 8520, headless)
+    assert command[:4] == [sys.executable, "-P", "-m", "network_intrusion_monitor.web"]
+    assert command[4:6] == ["--port", "8520"]
+    assert ("--headless" in command) == headless
+    assert not any(str(tmp_path) in value for value in command)
+
+
+@pytest.mark.parametrize("ui", ["browser", "streamlit"])
+def test_interface_selection_reaches_the_launcher(resources, monkeypatch, ui):
+    observed = []
+    monkeypatch.setattr(cli, "run_dashboard", lambda command, workdir: observed.append(command) or 0)
+    monkeypatch.setattr(cli.socket, "socket", lambda *args: nullcontext(SimpleNamespace(bind=lambda address: None)))
+    assert cli.main(["--ui", ui, "--headless"]) == 0
+    assert ("network_intrusion_monitor.web" in observed[0]) == (ui == "browser")
+
+
+def test_missing_browser_asset_is_rejected_before_launch(resources, monkeypatch):
+    app, _ = resources
+    (app / "ui_preview/static/app.js").unlink()
+    monkeypatch.setattr(cli, "run_dashboard", lambda *args: pytest.fail("Incomplete UI launched"))
+    assert cli.main(["--check"]) == 1
+
+
 def test_child_does_not_inherit_pythonpath_or_streamlit_overrides(monkeypatch, tmp_path):
     monkeypatch.setenv("PYTHONPATH", "/untrusted")
     monkeypatch.setenv("PYTHONHOME", "/untrusted")
     monkeypatch.setenv("STREAMLIT_SERVER_ENABLE_CORS", "false")
+    monkeypatch.setenv("UVICORN_HOST", "0.0.0.0")
     monkeypatch.setenv("MPLCONFIGDIR", "/untrusted")
     monkeypatch.setenv("INTRUSION_TEST_MARKER", "retained")
     environment = cli.child_environment(tmp_path)
-    assert not any(key.startswith("STREAMLIT_") for key in environment)
+    assert not any(key.startswith(("STREAMLIT_", "UVICORN_")) for key in environment)
     assert "PYTHONPATH" not in environment and "PYTHONHOME" not in environment
     assert "MPLCONFIGDIR" not in environment
     assert environment["INTRUSION_TEST_MARKER"] == "retained"

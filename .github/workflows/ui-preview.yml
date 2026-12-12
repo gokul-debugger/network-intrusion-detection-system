@@ -28,6 +28,7 @@ jobs:
             ui_preview/requirements.txt
             ui_preview/requirements-test.txt
             app/requirements.txt
+            requirements-ui.txt
       - name: Install native runtime
         run: |
           sudo apt-get update

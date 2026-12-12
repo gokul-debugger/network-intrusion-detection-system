@@ -20,6 +20,8 @@ from . import __version__
 PACKAGE = "network_intrusion_monitor"
 ENTRYPOINT = "app/modern_app.py"
 CONFIG = ".streamlit/config.toml"
+UI_RESOURCES = {"ui_preview/server.py", "ui_preview/static/index.html", "ui_preview/static/app.js",
+                "ui_preview/static/styles.css", "ui_preview/static/vendor/lucide.min.js", "ui_preview/static/vendor/LICENSE"}
 
 
 class PackageError(ValueError):
@@ -39,13 +41,13 @@ def port_number(value):
 def verify_runtime(app_root, manifest):
     if sys.version_info[:2] != (3, 12):
         raise PackageError("This reference release requires Python 3.12")
-    if (not isinstance(manifest, dict) or manifest.get("schema_version") != 1 or manifest.get("dataset") != "NSL-KDD reference"
+    if (not isinstance(manifest, dict) or manifest.get("schema_version") != 2 or manifest.get("dataset") != "NSL-KDD reference"
             or manifest.get("python") != "3.12"):
         raise PackageError("Unsupported package resource manifest")
     entries = manifest.get("files_sha256", {})
     if (not isinstance(entries, dict) or not isinstance(manifest.get("runtime_packages"), dict)
             or not manifest["runtime_packages"]
-            or not {ENTRYPOINT, CONFIG, "dashboard_assets/reference_v1/manifest.json"} <= entries.keys()):
+            or not ({ENTRYPOINT, CONFIG, "dashboard_assets/reference_v1/manifest.json"} | UI_RESOURCES) <= entries.keys()):
         raise PackageError("The installed dashboard resources are incomplete")
     for name, expected in entries.items():
         relative = PurePosixPath(name)
@@ -67,7 +69,10 @@ def verify_runtime(app_root, manifest):
             raise PackageError(f"The reference release requires {name}=={expected}; found {actual}")
 
 
-def dashboard_command(app_root, port, headless):
+def dashboard_command(app_root, port, headless, ui="browser"):
+    if ui == "browser":
+        command = [sys.executable, "-P", "-m", "network_intrusion_monitor.web", "--port", str(port)]
+        return [*command, "--headless"] if headless else command
     return [
         sys.executable, "-P", "-m", "streamlit", "run", str(app_root / ENTRYPOINT),
         "--server.address=127.0.0.1", f"--server.port={port}",
@@ -80,7 +85,7 @@ def dashboard_command(app_root, port, headless):
 
 def child_environment(workdir):
     environment = {key: value for key, value in os.environ.items()
-                   if not key.startswith("STREAMLIT_") and key not in {"PYTHONPATH", "PYTHONHOME", "MPLCONFIGDIR"}}
+                   if not key.startswith(("STREAMLIT_", "UVICORN_")) and key not in {"PYTHONPATH", "PYTHONHOME", "MPLCONFIGDIR"}}
     environment.update({"MPLBACKEND": "Agg",
                         "PYTHONDONTWRITEBYTECODE": "1", "PYTHONSAFEPATH": "1"})
     return environment
@@ -126,6 +131,8 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=f"Network Intrusion Monitor {__version__}")
     parser.add_argument("--port", type=port_number, default=8501, help="Local port (default: 8501)")
     parser.add_argument("--headless", action="store_true", help="Do not open a browser automatically")
+    parser.add_argument("--ui", choices=("browser", "streamlit"), default="browser",
+                        help="Local interface (default: browser); streamlit retains the earlier dashboard")
     parser.add_argument("--check", action="store_true", help="Verify installed resources and dependency versions, then exit")
     args = parser.parse_args(argv)
     try:
@@ -146,7 +153,7 @@ def main(argv=None):
             (workdir / ".streamlit").mkdir()
             shutil.copyfile(app_root / CONFIG, workdir / CONFIG)
             print(f"Opening Network Intrusion Monitor at http://127.0.0.1:{args.port}/ (Ctrl+C to stop)", flush=True)
-            return run_dashboard(dashboard_command(app_root, args.port, args.headless), workdir)
+            return run_dashboard(dashboard_command(app_root, args.port, args.headless, args.ui), workdir)
     except (PackageError, OSError, json.JSONDecodeError) as error:
         print(f"network-intrusion-monitor: {error}", file=sys.stderr)
         return 1

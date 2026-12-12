@@ -1,7 +1,9 @@
 # Network Intrusion Monitor UI Preview
 
-A local, separate browser interface over the existing NSL-KDD reference bundle.
-It does not replace the released Streamlit entrypoint or package launcher.
+A local browser interface over the existing NSL-KDD reference bundle.
+It can run directly from the source checkout as described below. The package's
+browser-UI release uses the same files as its default interface; `--ui streamlit`
+retains the earlier packaged dashboard. Neither interface changes a hosted app.
 
 With a Python 3.12 virtual environment activated, run from the repository root:
 

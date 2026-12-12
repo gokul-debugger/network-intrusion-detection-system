@@ -1,4 +1,4 @@
-"""Include the unchanged dashboard as private resources, never a global src API."""
+"""Include both local interfaces as private resources, never a global src API."""
 
 import hashlib
 import json
@@ -18,6 +18,12 @@ RUNTIME_FILES = (
     "src/dashboard_inputs.py", "src/dashboard_ui.py", "src/web_traffic.py",
     "src/explainability.py", "src/evaluation_v2.py", ".streamlit/config.toml",
 )
+UI_FILES = (
+    "ui_preview/__init__.py", "ui_preview/server.py",
+    "ui_preview/static/index.html", "ui_preview/static/styles.css",
+    "ui_preview/static/app.js", "ui_preview/static/vendor/lucide.min.js",
+    "ui_preview/static/vendor/LICENSE", "ui_preview/static/vendor/README.md",
+)
 BUNDLE = "dashboard_assets/reference_v1"
 BUNDLE_FILES = frozenset({
     "binary.joblib", "multiclass.joblib", "examples.csv", "background.csv",
@@ -35,7 +41,7 @@ def resource_files(root):
     manifest = json.loads((root / BUNDLE / "manifest.json").read_text())
     if manifest.get("dataset") != "NSL-KDD reference" or set(manifest["files_sha256"]) != BUNDLE_FILES:
         raise ValueError("The package requires the explicit NSL-KDD reference bundle")
-    names = [*RUNTIME_FILES, f"{BUNDLE}/manifest.json", *(f"{BUNDLE}/{name}" for name in sorted(BUNDLE_FILES))]
+    names = [*RUNTIME_FILES, *UI_FILES, f"{BUNDLE}/manifest.json", *(f"{BUNDLE}/{name}" for name in sorted(BUNDLE_FILES))]
     result = {}
     for name in names:
         relative = PurePosixPath(name)
@@ -56,7 +62,8 @@ class CustomBuildHook(BuildHookInterface):
         sources = resource_files(root)
         project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
         declared = {str(Requirement(value)) for value in project["dependencies"]}
-        deployed = {str(Requirement(line)) for line in (root / "app/requirements.txt").read_text().splitlines() if line.strip()}
+        deployed = {str(Requirement(line)) for filename in ("app/requirements.txt", "requirements-ui.txt")
+                    for line in (root / filename).read_text().splitlines() if line.strip()}
         if declared != deployed:
             raise ValueError("Package dependency pins must match the tested dashboard runtime")
         packages = {}
@@ -76,7 +83,7 @@ class CustomBuildHook(BuildHookInterface):
         self._temporary = TemporaryDirectory(prefix="intrusion-monitor-build-")
         path = Path(self._temporary.name) / "runtime-manifest.json"
         path.write_text(json.dumps({
-            "schema_version": 1, "dataset": "NSL-KDD reference", "python": "3.12",
+            "schema_version": 2, "dataset": "NSL-KDD reference", "python": "3.12",
             "runtime_packages": dict(sorted(packages.items())),
             "files_sha256": {name: digest(source) for name, source in sorted(sources.items())},
         }, indent=2) + "\n")
