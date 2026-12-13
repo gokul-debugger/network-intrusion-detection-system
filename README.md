@@ -10,6 +10,7 @@ Explore model decisions, inspect their evidence and see where detection fails.
   <a href="#run-locally"><img src="https://img.shields.io/badge/Run-Locally-455A64?style=for-the-badge&logo=python&logoColor=white" alt="Install and run the dashboard locally"></a>
   <a href="https://pypi.org/project/network-intrusion-monitor/"><img src="https://img.shields.io/badge/PyPI-network--intrusion--monitor-3775A9?style=for-the-badge&logo=pypi&logoColor=white" alt="Install Network Intrusion Monitor from PyPI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-MIT-8B6508?style=for-the-badge" alt="Read the MIT software license"></a>
+  <a href="https://doi.org/10.5281/zenodo.25119949"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25119949-1682D4?style=for-the-badge&logo=zenodo&logoColor=white" alt="Cite the Network Intrusion Monitor software archive"></a>
 </p>
 
 **The interactive app uses NSL-KDD.** The corrected CIC-IDS2017 study is a
@@ -153,7 +154,9 @@ labels. The original source is available on
 ## Citation
 
 If you use Network Intrusion Monitor in research or a published workflow, cite
-the software version used with the metadata in [CITATION.cff](CITATION.cff).
+the software version used. The archived source snapshot
+[0.1.0a3+git.7351e32](https://doi.org/10.5281/zenodo.25119949) is available on
+Zenodo, with citation metadata in [CITATION.cff](CITATION.cff).
 Dataset and original-method citations remain separate from the software citation;
 retain the NSL-KDD and corrected CIC-IDS2017 attributions for the workflows used.
 
