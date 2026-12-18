@@ -1,5 +1,7 @@
 # Network Intrusion Monitor
 
+Case study and project notes: [debuggerpaco.pages.dev/network-intrusion-detection-system](https://debuggerpaco.pages.dev/network-intrusion-detection-system/)
+
 A network-traffic analysis dashboard for explainable connection scoring,
 web-access-log inspection and reproducible intrusion-detection evaluation.
 Explore model decisions, inspect their evidence and see where detection fails.
